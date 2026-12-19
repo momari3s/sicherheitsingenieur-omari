@@ -301,13 +301,56 @@
         <p class="lead">Unterweisungen und Schulungen für Ihr Team, praxisnah und verständlich.</p>
       </div>
     </div>
-    <!-- Kursfilter und Kurskarten werden eingefügt, sobald das Kursprogramm feststeht -->
-    <div class="tile" style="margin-top:28px;max-width:760px">
-      <div class="emoji">🎓</div>
-      <h3>Das Kursprogramm wird gerade zusammengestellt</h3>
-      <p>Unterweisungen und Schulungen zu Arbeitssicherheit, Explosionsschutz und elektrischer Sicherheit sind bereits heute als Inhouse-Schulung oder online möglich. Sprechen Sie mich für einen Termin an.</p>
-      <a class="more" href="#kontakt" style="text-decoration:none">Schulung anfragen →</a>
+    <div class="filters">
+      <button class="chip active" data-f="alle">Alle</button>
+      <button class="chip" data-f="praesenz">Präsenz / Inhouse</button>
+      <button class="chip" data-f="hybrid">Inhouse / Online</button>
     </div>
+    <div class="courses" id="courses">
+      <article class="course" data-t="praesenz">
+        <span class="badge praesenz">Präsenz / Inhouse</span>
+        <h3>Elektrofachkraft für festgelegte Tätigkeiten (EFKffT)</h3>
+        <p>Qualifizierung nach DGUV Grundsatz 303-001 für gleichartige, wiederkehrende elektrotechnische Arbeiten im eigenen Betrieb.</p>
+        <ul class="meta"><li>Theorie und praktische Übungen</li><li>Abschluss mit Prüfung</li><li>Teilnahmebescheinigung</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="praesenz">
+        <span class="badge praesenz">Präsenz / Inhouse</span>
+        <h3>Elektrotechnisch unterwiesene Person (EuP)</h3>
+        <p>Unterweisung nach DGUV Vorschrift 3 für Beschäftigte, die unter Leitung einer Elektrofachkraft einfache elektrotechnische Aufgaben übernehmen.</p>
+        <ul class="meta"><li>Rechtliche Grundlagen und Gefahren des Stroms</li><li>Praxisteil im Betrieb möglich</li><li>Teilnahmebescheinigung</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="praesenz">
+        <span class="badge praesenz">Präsenz / Inhouse</span>
+        <h3>Befähigte Person für Regale</h3>
+        <p>Qualifizierung zur Prüfung von Lagereinrichtungen nach DIN EN 15635 und BetrSichV.</p>
+        <ul class="meta"><li>Schadensbewertung und Prüfprotokolle</li><li>Praktische Prüfung am Regal</li><li>Teilnahmebescheinigung</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="praesenz">
+        <span class="badge praesenz">Präsenz / Inhouse</span>
+        <h3>Befähigte Person für Leitern und Tritte</h3>
+        <p>Qualifizierung zur Prüfung von Leitern und Tritten nach DGUV Information 208-016 und BetrSichV.</p>
+        <ul class="meta"><li>Prüfkriterien und Aussonderung</li><li>Praktische Prüfung</li><li>Teilnahmebescheinigung</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="hybrid">
+        <span class="badge hybrid">Inhouse / Online</span>
+        <h3>Unterweisung Explosionsschutz</h3>
+        <p>Grundlagen für Beschäftigte und Führungskräfte in Ex-Bereichen: Zonen, Zündquellen, ATEX-Betriebsmittel und Verhalten im Ex-Bereich.</p>
+        <ul class="meta"><li>Abgestimmt auf Ihr Explosionsschutzdokument</li><li>Auch mehrsprachig möglich</li><li>Unterweisungsnachweis</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="hybrid">
+        <span class="badge hybrid">Inhouse / Online</span>
+        <h3>Sicherheitsunterweisung für Stillstände und Fremdfirmen</h3>
+        <p>Kompakte Sicherheitseinweisung für Revisionen, Turnarounds und Fremdfirmen auf Ihrem Werksgelände.</p>
+        <ul class="meta"><li>Erlaubnisscheinverfahren und Freigaben</li><li>Auch mehrsprachig möglich</li><li>Unterweisungsnachweis</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+    </div>
+    <p class="note">Termine, Dauer und Preise nenne ich Ihnen auf Anfrage. Alle Schulungen sind auch als Inhouse-Schulung in Ihrem Betrieb möglich.</p>
   </div>
   </div>
 </section>
@@ -321,6 +364,8 @@
       <div class="service"><div class="ic">🛡️</div><div><h3>Arbeitssicherheit</h3><p>Betreuung als externe Fachkraft für Arbeitssicherheit nach ASiG und DGUV Vorschrift 2, Gefährdungsbeurteilungen, Begehungen und Unterweisungen.</p></div></div>
       <div class="service"><div class="ic">💥</div><div><h3>Explosionsschutz</h3><p>Erstellung und Fortschreibung von Explosionsschutzdokumenten, Ex-Zonen-Bewertung und ATEX-Betriebsmittel nach GefStoffV und BetrSichV.</p></div></div>
       <div class="service"><div class="ic">⚡</div><div><h3>Elektrotechnik</h3><p>Elektrische Sicherheit im Betrieb, Prüfungen nach DGUV Vorschrift 3, Bewertung von Schaltanlagen und Steuerungen (SPS, TIA Portal, WinCC).</p></div></div>
+      <div class="service"><div class="ic">🔧</div><div><h3>Prüfungen von Arbeitsmitteln</h3><p>Prüfung von Regalen, Leitern und Tritten, PSA gegen Absturz, Anschlagmitteln sowie ortsveränderlichen elektrischen Betriebsmitteln nach DGUV Vorschrift 3, mit Prüfprotokoll und Prüfplakette.</p></div></div>
+      <div class="service"><div class="ic">🚑</div><div><h3>Notfall- und Rettungskonzepte</h3><p>Rettungskonzepte für Arbeiten in Höhe, in Behältern und engen Räumen, Notfallorganisation und Begleitung von Sicherheitsübungen.</p></div></div>
       <div class="service"><div class="ic">🏗️</div><div><h3>SiGeKo &amp; Baustellensicherheit</h3><p>Sicherheits- und Gesundheitsschutzkoordination nach Baustellenverordnung, SiGe-Plan und Unterlage für spätere Arbeiten.</p></div></div>
       <div class="service"><div class="ic">🔥</div><div><h3>Brand-, Umwelt- &amp; Genehmigungsthemen</h3><p>Prüfung von Brandschutzkonzepten, AwSV-Dokumentationen, Abfallmanagement und Begleitung von BImSchG-Anträgen.</p></div></div>
       <div class="service"><div class="ic">🏭</div><div><h3>Anlagensicherheit</h3><p>HAZOP- und PHA-Analysen, Bewertung von Anlagenänderungen, Stillstands- und Revisionsbegleitung sowie Prüfungen nach BetrSichV.</p></div></div>
