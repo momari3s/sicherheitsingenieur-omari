@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sicherheitsingenieur Omari | Ingenieurbüro &amp; Akademie für Arbeitssicherheit</title>
-<meta name="description" content="Ingenieurbüro und Akademie für Arbeitssicherheit: sicherheitstechnische Betreuung, Gefährdungsbeurteilungen und anerkannte Schulungen online und in Präsenz.">
+<meta name="description" content="Ingenieurbüro und Akademie für Arbeitssicherheit: sicherheitstechnische Betreuung, Gefährdungsbeurteilungen, Explosionsschutz und Schulungen in Köln, online und in Präsenz.">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
   :root{
@@ -196,7 +196,29 @@
   .hero::after{display:none}
   .hero .wrap{padding-bottom:180px!important}
   @media(max-width:880px){.hero-shade{background:rgba(6,14,32,.7)}}
+
+  /* FAQ */
+  .faq{display:grid;gap:12px;margin-top:32px;max-width:900px}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px;transition:border-color .2s}
+  .faq-item[open]{border-color:var(--accent);box-shadow:0 14px 30px -22px rgba(13,27,46,.4)}
+  .faq-item summary{cursor:pointer;list-style:none;padding:18px 32px 18px 0;font-weight:600;color:var(--ink);position:relative}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--brand);transition:transform .2s}
+  .faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  .faq-item p{margin:0 0 18px;color:var(--muted)}
+  .note{margin-top:20px;font-size:.88rem;color:var(--muted)}
+  /* Datenschutz-Hinweis */
+  .pn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;width:min(960px,calc(100% - 24px));background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -20px rgba(13,27,46,.45);padding:22px 56px 22px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+  .pn[hidden]{display:none}
+  .pn-icon{font-size:1.6rem}
+  .pn-text b{color:var(--ink)}
+  .pn-text p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
+  .pn-actions{display:flex;gap:10px}
+  .pn-more{border:1.5px solid var(--line);color:var(--ink)}
+  .pn-close{position:absolute;top:12px;right:14px;border:0;background:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink-2)}
+  @media(max-width:760px){.pn{grid-template-columns:1fr;padding-right:22px}.pn-icon{display:none}.pn-actions{flex-wrap:wrap}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ab wann braucht mein Betrieb eine Fachkraft für Arbeitssicherheit?", "acceptedAnswer": {"@type": "Answer", "text": "Sobald Sie mindestens eine Person beschäftigen. Das Arbeitssicherheitsgesetz (ASiG) verpflichtet jeden Arbeitgeber, eine Fachkraft für Arbeitssicherheit zu bestellen. Wie viel Betreuung nötig ist, regelt die DGUV Vorschrift 2 je nach Betriebsgröße und Branche. Kleinbetriebe können teilweise eine alternative Betreuung wählen."}}, {"@type": "Question", "name": "Was ist eine Gefährdungsbeurteilung und muss ich eine haben?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Nach § 5 Arbeitsschutzgesetz muss jeder Arbeitgeber die Gefährdungen an den Arbeitsplätzen beurteilen, Maßnahmen festlegen und das dokumentieren. Dazu gehören auch psychische Belastungen. Ich erstelle die Gefährdungsbeurteilung mit Ihnen gemeinsam und halte sie aktuell."}}, {"@type": "Question", "name": "Wann ist ein Explosionsschutzdokument Pflicht?", "acceptedAnswer": {"@type": "Answer", "text": "Immer dann, wenn in Ihrem Betrieb gefährliche explosionsfähige Atmosphäre auftreten kann, zum Beispiel durch brennbare Gase, Dämpfe oder Stäube. Die Pflicht ergibt sich aus der Gefahrstoffverordnung (GefStoffV). Das Dokument muss vor Aufnahme der Arbeit vorliegen und bei Änderungen fortgeschrieben werden."}}, {"@type": "Question", "name": "Brauche ich für meine Baustelle einen SiGeKo?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn auf einer Baustelle Beschäftigte mehrerer Arbeitgeber tätig werden, muss der Bauherr nach der Baustellenverordnung einen Sicherheits- und Gesundheitsschutzkoordinator bestellen. Je nach Umfang kommen ein SiGe-Plan, eine Vorankündigung und die Unterlage für spätere Arbeiten hinzu."}}, {"@type": "Question", "name": "Was kostet die Betreuung?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt von Betriebsgröße, Branche und Umfang ab. Nach einem kurzen, kostenlosen Erstgespräch erhalten Sie ein transparentes, schriftliches Angebot. Alle Preise verstehen sich für Unternehmen zuzüglich der gesetzlichen Umsatzsteuer."}}, {"@type": "Question", "name": "In welchem Gebiet sind Sie tätig?", "acceptedAnswer": {"@type": "Answer", "text": "Mein Standort ist Köln. Vor Ort bin ich vor allem in Nordrhein-Westfalen im Einsatz, auf Anfrage auch bundesweit. Schulungen und viele Beratungsleistungen sind zusätzlich online möglich."}}, {"@type": "Question", "name": "Wie schnell können Sie starten?", "acceptedAnswer": {"@type": "Answer", "text": "In der Regel melde ich mich innerhalb von 24 Stunden an Werktagen. Einen Termin für das Erstgespräch finden wir meist innerhalb weniger Tage. Bei dringenden Anliegen rufen Sie am besten direkt an."}}, {"@type": "Question", "name": "Wie läuft die Dokumentation ab?", "acceptedAnswer": {"@type": "Answer", "text": "Sie erhalten alle Ergebnisse wie Gefährdungsbeurteilungen, Begehungsberichte, Unterweisungsnachweise und Explosionsschutzdokumente schriftlich und prüffähig, auf Wunsch digital. So sind Sie bei Kontrollen durch Behörden oder Berufsgenossenschaft vorbereitet."}}, {"@type": "Question", "name": "Bieten Sie auch Schulungen und Unterweisungen an?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Unterweisungen und Schulungen führe ich vor Ort in Ihrem Betrieb, als Inhouse-Schulung oder online durch, auf Wunsch auch mehrsprachig. Die aktuellen Kurse finden Sie im Bereich Schulungen."}}, {"@type": "Question", "name": "Bleibt die Verantwortung für den Arbeitsschutz bei mir?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Verantwortung für den Arbeitsschutz liegt nach dem Gesetz beim Arbeitgeber. Als Fachkraft für Arbeitssicherheit berate und unterstütze ich Sie dabei, diese Pflichten zu erfüllen, und sorge dafür, dass Sie gut informiert entscheiden können."}}]}</script>
 </head>
 <body>
 
@@ -216,6 +238,7 @@
     <nav><ul>
       <li><a href="#kurse">Schulungen</a></li>
       <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
     </ul></nav>
     <a class="btn btn-dark" href="#kontakt">Beratung anfragen</a>
@@ -229,7 +252,7 @@
     <div>
       <div class="eyebrow">Arbeitssicherheit · Explosionsschutz · Elektrotechnik · Anlagensicherheit</div>
       <h1>Arbeitssicherheit, <span>die wirkt.</span><br>Schulungen, die bleiben.</h1>
-      <p>Sicherheitstechnische Beratung für Unternehmen und anerkannte Aus- und Weiterbildungen, online und in Präsenz. Persönlich, verständlich und rechtssicher.</p>
+      <p>Sicherheitstechnische Beratung für Unternehmen und praxisnahe Aus- und Weiterbildungen, online und in Präsenz. Persönlich, verständlich und an den geltenden Vorschriften ausgerichtet.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#kurse">Schulungen ansehen →</a>
         <a class="btn btn-ghost" href="#kontakt">Beratung anfragen</a>
@@ -249,7 +272,7 @@
 <div class="trust">
   <div class="wrap">
     <div class="grid">
-      <div class="item"><div class="ic">🛡️</div><div><b>Rechtssicher</b><span>nach ArbSchG, BetrSichV, GefStoffV, DGUV</span></div></div>
+      <div class="item"><div class="ic">🛡️</div><div><b>Vorschriftenkonform</b><span>nach ArbSchG, BetrSichV, GefStoffV, DGUV</span></div></div>
       <div class="item"><div class="ic">💻</div><div><b>Online &amp; Präsenz</b><span>bundesweit verfügbar</span></div></div>
       <div class="item"><div class="ic">🏭</div><div><b>Industriepraxis</b><span>Chemieparks, Pharma, Logistik, Bahn</span></div></div>
       <div class="item"><div class="ic">📍</div><div><b>Standort</b><span>Köln</span></div></div>
@@ -315,7 +338,7 @@
   <div class="wrap">
     <div class="eyebrow">Ingenieurleistungen</div>
     <h2>Sicherheitstechnische Beratung</h2>
-    <p class="lead">Meine Fachgebiete aus einer Hand, rechtskonform und abgestimmt auf Ihre Betriebsgröße und Branche.</p>
+    <p class="lead">Meine Fachgebiete aus einer Hand, an den Vorschriften ausgerichtet und abgestimmt auf Ihre Betriebsgröße und Branche.</p>
     <div class="services">
       <div class="service"><div class="ic">🛡️</div><div><h3>Arbeitssicherheit</h3><p>Betreuung als externe Fachkraft für Arbeitssicherheit nach ASiG und DGUV Vorschrift 2, Gefährdungsbeurteilungen, Begehungen und Unterweisungen.</p></div></div>
       <div class="service"><div class="ic">💥</div><div><h3>Explosionsschutz</h3><p>Erstellung und Fortschreibung von Explosionsschutzdokumenten, Ex-Zonen-Bewertung und ATEX-Betriebsmittel nach GefStoffV und BetrSichV.</p></div></div>
@@ -341,6 +364,27 @@
 </section>
 
 
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>Häufig gestellte Fragen</h2>
+    <p class="lead">Kurze Antworten auf die Fragen, die mir am häufigsten gestellt werden. Ihre Frage ist nicht dabei? Rufen Sie einfach an.</p>
+    <div class="faq">
+      <details class="faq-item"><summary>Ab wann braucht mein Betrieb eine Fachkraft für Arbeitssicherheit?</summary><p>Sobald Sie mindestens eine Person beschäftigen. Das Arbeitssicherheitsgesetz (ASiG) verpflichtet jeden Arbeitgeber, eine Fachkraft für Arbeitssicherheit zu bestellen. Wie viel Betreuung nötig ist, regelt die DGUV Vorschrift 2 je nach Betriebsgröße und Branche. Kleinbetriebe können teilweise eine alternative Betreuung wählen.</p></details>
+      <details class="faq-item"><summary>Was ist eine Gefährdungsbeurteilung und muss ich eine haben?</summary><p>Ja. Nach § 5 Arbeitsschutzgesetz muss jeder Arbeitgeber die Gefährdungen an den Arbeitsplätzen beurteilen, Maßnahmen festlegen und das dokumentieren. Dazu gehören auch psychische Belastungen. Ich erstelle die Gefährdungsbeurteilung mit Ihnen gemeinsam und halte sie aktuell.</p></details>
+      <details class="faq-item"><summary>Wann ist ein Explosionsschutzdokument Pflicht?</summary><p>Immer dann, wenn in Ihrem Betrieb gefährliche explosionsfähige Atmosphäre auftreten kann, zum Beispiel durch brennbare Gase, Dämpfe oder Stäube. Die Pflicht ergibt sich aus der Gefahrstoffverordnung (GefStoffV). Das Dokument muss vor Aufnahme der Arbeit vorliegen und bei Änderungen fortgeschrieben werden.</p></details>
+      <details class="faq-item"><summary>Brauche ich für meine Baustelle einen SiGeKo?</summary><p>Wenn auf einer Baustelle Beschäftigte mehrerer Arbeitgeber tätig werden, muss der Bauherr nach der Baustellenverordnung einen Sicherheits- und Gesundheitsschutzkoordinator bestellen. Je nach Umfang kommen ein SiGe-Plan, eine Vorankündigung und die Unterlage für spätere Arbeiten hinzu.</p></details>
+      <details class="faq-item"><summary>Was kostet die Betreuung?</summary><p>Das hängt von Betriebsgröße, Branche und Umfang ab. Nach einem kurzen, kostenlosen Erstgespräch erhalten Sie ein transparentes, schriftliches Angebot. Alle Preise verstehen sich für Unternehmen zuzüglich der gesetzlichen Umsatzsteuer.</p></details>
+      <details class="faq-item"><summary>In welchem Gebiet sind Sie tätig?</summary><p>Mein Standort ist Köln. Vor Ort bin ich vor allem in Nordrhein-Westfalen im Einsatz, auf Anfrage auch bundesweit. Schulungen und viele Beratungsleistungen sind zusätzlich online möglich.</p></details>
+      <details class="faq-item"><summary>Wie schnell können Sie starten?</summary><p>In der Regel melde ich mich innerhalb von 24 Stunden an Werktagen. Einen Termin für das Erstgespräch finden wir meist innerhalb weniger Tage. Bei dringenden Anliegen rufen Sie am besten direkt an.</p></details>
+      <details class="faq-item"><summary>Wie läuft die Dokumentation ab?</summary><p>Sie erhalten alle Ergebnisse wie Gefährdungsbeurteilungen, Begehungsberichte, Unterweisungsnachweise und Explosionsschutzdokumente schriftlich und prüffähig, auf Wunsch digital. So sind Sie bei Kontrollen durch Behörden oder Berufsgenossenschaft vorbereitet.</p></details>
+      <details class="faq-item"><summary>Bieten Sie auch Schulungen und Unterweisungen an?</summary><p>Ja. Unterweisungen und Schulungen führe ich vor Ort in Ihrem Betrieb, als Inhouse-Schulung oder online durch, auf Wunsch auch mehrsprachig. Die aktuellen Kurse finden Sie im Bereich Schulungen.</p></details>
+      <details class="faq-item"><summary>Bleibt die Verantwortung für den Arbeitsschutz bei mir?</summary><p>Ja. Die Verantwortung für den Arbeitsschutz liegt nach dem Gesetz beim Arbeitgeber. Als Fachkraft für Arbeitssicherheit berate und unterstütze ich Sie dabei, diese Pflichten zu erfüllen, und sorge dafür, dass Sie gut informiert entscheiden können.</p></details>
+    </div>
+    <p class="note">Hinweis: Die Antworten dienen der allgemeinen Information und ersetzen keine Beratung im Einzelfall oder Rechtsberatung.</p>
+  </div>
+</section>
 
 <section id="kontakt" style="padding-top:0">
   <div class="wrap">
@@ -373,7 +417,7 @@
     <div class="cols">
       <div><h4>Sicherheitsingenieur Omari</h4><p>Arbeitssicherheit · Explosionsschutz · Elektrotechnik · Anlagensicherheit<br>Köln · <a href="tel:+491734797683">+49 173 4797683</a></p></div>
       <div><h4>Navigation</h4><ul><li><a href="#kurse">Schulungen</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
-      <div><h4>Rechtliches</h4><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="#" id="pn-open">Cookie-Hinweis</a></li></ul></div>
     </div>
     <div class="bottom"><span>© 2026 Sicherheitsingenieur Omari</span><span>sicherheitsingenieur-omari.de</span></div>
   </div>
@@ -396,6 +440,26 @@
     var body='Name: '+d.get('name')+'\nFirma: '+d.get('firma')+'\nE-Mail: '+d.get('email')+'\n\n'+d.get('nachricht');
     location.href='mailto:info@sicherheitsingenieur-omari.de?subject='+encodeURIComponent('Anfrage: '+d.get('thema'))+'&body='+encodeURIComponent(body);
   });
+</script>
+
+<div id="privacy-notice" class="pn" role="dialog" aria-live="polite" aria-label="Hinweis zu Cookies und Datenschutz" hidden>
+  <div class="pn-icon" aria-hidden="true">🍪</div>
+  <div class="pn-text">
+    <b>Cookies &amp; Datenschutz</b>
+    <p>Diese Webseite verwendet <strong>keine Cookies</strong>, kein Tracking und keine externen Dienste wie Google Fonts, Karten oder Videos. Es gibt deshalb nichts, dem Sie zustimmen müssten. Details finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  </div>
+  <div class="pn-actions">
+    <button type="button" class="btn btn-primary" id="pn-ok">Verstanden</button>
+    <a class="btn pn-more" href="datenschutz.html">Datenschutz</a>
+  </div>
+  <button type="button" class="pn-close" id="pn-x" aria-label="Hinweis schließen">×</button>
+</div>
+<script>
+(function(){var n=document.getElementById('privacy-notice');var k='pn-gesehen';
+function show(){n.hidden=false}function hide(){n.hidden=true;try{sessionStorage.setItem(k,'1')}catch(e){}}
+try{if(!sessionStorage.getItem(k))show()}catch(e){show()}
+document.getElementById('pn-ok').addEventListener('click',hide);document.getElementById('pn-x').addEventListener('click',hide);
+var l=document.getElementById('pn-open');if(l)l.addEventListener('click',function(e){e.preventDefault();show()});})();
 </script>
 <script src="anlage.js?v=2" defer></script>
 </body>
