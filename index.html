@@ -163,9 +163,9 @@
   @media(max-width:880px){.xp{grid-template-columns:1fr}}
 
   /* Animierte Petrochemie-Szene */
-  .scene{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:0;pointer-events:none}
-  .scene svg{width:100%;height:100%;display:block}
-  .hero .wrap{padding-bottom:200px}
+  .scene{position:absolute;left:0;right:0;bottom:0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%);mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
+  .scene svg{width:100%;height:auto;display:block}
+  .hero .wrap{padding-bottom:240px}
   .far{fill:#1d3557;opacity:.55}
   .near{fill:#0a1626}
   .edge{stroke:#2b4a75;stroke-width:1.2;fill:none;opacity:.7}
@@ -189,7 +189,7 @@
   .worker .leg.b{animation-delay:-.5s}
   @keyframes leg{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
   @media (prefers-reduced-motion: reduce){.scene *{animation:none!important}.puff{opacity:.15}}
-  @media(max-width:880px){.scene{height:38%}.hero .wrap{padding-bottom:150px}}
+  @media(max-width:880px){.hero .wrap{padding-bottom:130px}}
 </style>
 </head>
 <body>
@@ -219,7 +219,7 @@
 
 <section class="hero" style="padding:0">
   <div class="scene" aria-hidden="true">
-    <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+    <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax meet">
       <defs>
         <radialGradient id="fg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2b705" stop-opacity=".9"/><stop offset="1" stop-color="#f2b705" stop-opacity="0"/></radialGradient>
         <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f59e0b"/><stop offset=".6" stop-color="#f2b705"/><stop offset="1" stop-color="#fde68a"/></linearGradient>
