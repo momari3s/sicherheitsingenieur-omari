@@ -323,3 +323,7 @@ header.nav .wrap>.btn-dark{white-space:nowrap;padding:.75rem 1.15rem;font-size:.
 @media(max-width:760px){[dir=rtl] .pn{padding:22px}}
 header.nav .wrap{gap:16px}
 header.nav nav>ul{gap:18px}
+/* Helmgelb aus dem Logo für Schriftzug und aktiven Menüpunkt */
+:root{--helm:#f2ae04}
+.logo .logo-hl{color:var(--helm)}
+header.nav nav a[aria-current="page"]{color:var(--helm)}
