@@ -6,7 +6,7 @@
 <title>Sicherheitsingenieur Omari | Ingenieurbüro &amp; Akademie für Arbeitssicherheit</title>
 <meta name="description" content="Ingenieurbüro und Akademie für Arbeitssicherheit: sicherheitstechnische Betreuung, Gefährdungsbeurteilungen, Explosionsschutz und Schulungen in Köln, online und in Präsenz.">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ab wann braucht mein Betrieb eine Fachkraft für Arbeitssicherheit?", "acceptedAnswer": {"@type": "Answer", "text": "Sobald Sie mindestens eine Person beschäftigen. Das Arbeitssicherheitsgesetz (ASiG) verpflichtet jeden Arbeitgeber, eine Fachkraft für Arbeitssicherheit zu bestellen. Wie viel Betreuung nötig ist, regelt die DGUV Vorschrift 2 je nach Betriebsgröße und Branche. Kleinbetriebe können teilweise eine alternative Betreuung wählen."}}, {"@type": "Question", "name": "Was ist eine Gefährdungsbeurteilung und muss ich eine haben?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Nach § 5 Arbeitsschutzgesetz muss jeder Arbeitgeber die Gefährdungen an den Arbeitsplätzen beurteilen, Maßnahmen festlegen und das dokumentieren. Dazu gehören auch psychische Belastungen. Ich erstelle die Gefährdungsbeurteilung mit Ihnen gemeinsam und halte sie aktuell."}}, {"@type": "Question", "name": "Wann ist ein Explosionsschutzdokument Pflicht?", "acceptedAnswer": {"@type": "Answer", "text": "Immer dann, wenn in Ihrem Betrieb gefährliche explosionsfähige Atmosphäre auftreten kann, zum Beispiel durch brennbare Gase, Dämpfe oder Stäube. Die Pflicht ergibt sich aus der Gefahrstoffverordnung (GefStoffV). Das Dokument muss vor Aufnahme der Arbeit vorliegen und bei Änderungen fortgeschrieben werden."}}, {"@type": "Question", "name": "Brauche ich für meine Baustelle einen SiGeKo?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn auf einer Baustelle Beschäftigte mehrerer Arbeitgeber tätig werden, muss der Bauherr nach der Baustellenverordnung einen Sicherheits- und Gesundheitsschutzkoordinator bestellen. Je nach Umfang kommen ein SiGe-Plan, eine Vorankündigung und die Unterlage für spätere Arbeiten hinzu."}}, {"@type": "Question", "name": "Was kostet die Betreuung?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt von Betriebsgröße, Branche und Umfang ab. Nach einem kurzen, kostenlosen Erstgespräch erhalten Sie ein transparentes, schriftliches Angebot. Alle Preise verstehen sich für Unternehmen zuzüglich der gesetzlichen Umsatzsteuer."}}, {"@type": "Question", "name": "In welchem Gebiet sind Sie tätig?", "acceptedAnswer": {"@type": "Answer", "text": "Mein Standort ist Köln. Vor Ort bin ich vor allem in Nordrhein-Westfalen im Einsatz, auf Anfrage auch bundesweit. Schulungen und viele Beratungsleistungen sind zusätzlich online möglich."}}, {"@type": "Question", "name": "Wie schnell können Sie starten?", "acceptedAnswer": {"@type": "Answer", "text": "In der Regel melde ich mich innerhalb von 24 Stunden an Werktagen. Einen Termin für das Erstgespräch finden wir meist innerhalb weniger Tage. Bei dringenden Anliegen rufen Sie am besten direkt an."}}, {"@type": "Question", "name": "Wie läuft die Dokumentation ab?", "acceptedAnswer": {"@type": "Answer", "text": "Sie erhalten alle Ergebnisse wie Gefährdungsbeurteilungen, Begehungsberichte, Unterweisungsnachweise und Explosionsschutzdokumente schriftlich und prüffähig, auf Wunsch digital. So sind Sie bei Kontrollen durch Behörden oder Berufsgenossenschaft vorbereitet."}}, {"@type": "Question", "name": "Bieten Sie auch Schulungen und Unterweisungen an?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Unterweisungen und Schulungen führe ich vor Ort in Ihrem Betrieb, als Inhouse-Schulung oder online durch, auf Wunsch auch mehrsprachig. Die aktuellen Kurse finden Sie im Bereich Schulungen."}}, {"@type": "Question", "name": "Bleibt die Verantwortung für den Arbeitsschutz bei mir?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Verantwortung für den Arbeitsschutz liegt nach dem Gesetz beim Arbeitgeber. Als Fachkraft für Arbeitssicherheit berate und unterstütze ich Sie dabei, diese Pflichten zu erfüllen, und sorge dafür, dass Sie gut informiert entscheiden können."}}]}</script>
 </head>
 <body>
@@ -20,13 +20,37 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#">
+    <a class="logo" href="index.html">
       <img class="logo-mark" src="logo-icon.png" alt="Logo Sicherheitsingenieur Omari" width="46" height="46">
       <div>Sicherheits<span style="color:var(--brand)">ingenieur</span> Omari<small>INGENIEURBÜRO &amp; AKADEMIE · KÖLN</small></div>
     </a>
-    <nav><ul>
-      <li><a href="schulungen.html">Schulungen</a></li>
-      <li><a href="#leistungen">Leistungen</a></li>
+    <button type="button" class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue">☰</button>
+    <nav id="hauptmenue" aria-label="Hauptmenü"><ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li class="has-sub"><a href="schulungen.html">Kurse &amp; Schulungen</a>
+        <ul class="sub">
+          <li><a href="schulungen.html"><b>Alle Kurse &amp; Schulungen</b></a></li>
+          <li><a href="schulungen.html?kat=1#alle">Ausbildung &amp; Qualifikation</a></li>
+          <li><a href="schulungen.html?kat=2#alle">Elektrotechnik</a></li>
+          <li><a href="schulungen.html?kat=3#alle">Explosionsschutz &amp; Gefahrstoffe</a></li>
+          <li><a href="schulungen.html?kat=4#alle">Befähigte Personen für Arbeitsmittel</a></li>
+          <li><a href="schulungen.html?kat=5#alle">Brandschutz</a></li>
+          <li><a href="schulungen.html?kat=6#alle">Baustelle &amp; Transport</a></li>
+          <li><a href="schulungen.html?kat=7#alle">Gesundheit &amp; Organisation</a></li>
+        </ul>
+      </li>
+      <li class="has-sub"><a href="#leistungen">Leistungen</a>
+        <ul class="sub">
+          <li><a href="#l-arbeitssicherheit">Arbeitssicherheit</a></li>
+          <li><a href="#l-explosionsschutz">Explosionsschutz</a></li>
+          <li><a href="#l-elektrotechnik">Elektrotechnik</a></li>
+          <li><a href="#l-pruefungen">Prüfungen von Arbeitsmitteln</a></li>
+          <li><a href="#l-rettung">Notfall- und Rettungskonzepte</a></li>
+          <li><a href="#l-sigeko">SiGeKo &amp; Baustellensicherheit</a></li>
+          <li><a href="#l-brandschutz">Brand-, Umwelt- &amp; Genehmigungsthemen</a></li>
+          <li><a href="#l-anlagensicherheit">Anlagensicherheit</a></li>
+        </ul>
+      </li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
     </ul></nav>
@@ -86,55 +110,57 @@
     <div class="head-row">
       <div>
         <div class="eyebrow">Akademie</div>
-        <h2>Beliebte Schulungen</h2>
-        <p class="lead">37 Schulungen zu Arbeitssicherheit, Elektrotechnik, Explosionsschutz, Prüfbefähigungen und Brandschutz. Alle online und in Präsenz buchbar, Preise auf Anfrage.</p>
+        <h2>Schulungen &amp; Ausbildungen</h2>
+        <p class="lead">Unterweisungen und Schulungen für Ihr Team, praxisnah und verständlich.</p>
       </div>
     </div>
-    <div class="courses">
-<article class="course" data-cat="Ausbildung &amp; Qualifikation" data-ziel="qualifikation" data-s="fremdfirmenkoordinator koordination von fremdfirmen auf dem betriebsgelände: abstimmung, weisungsbefugnis, erlaubnisscheine und dokumentation. § 8 arbschg · § 6 dguv vorschrift 1 ausbildung &amp; qualifikation">
-  <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span><span class="badge ziel">Qualifikation</span></div>
-  <h3>Fremdfirmenkoordinator</h3>
-  <p>Koordination von Fremdfirmen auf dem Betriebsgelände: Abstimmung, Weisungsbefugnis, Erlaubnisscheine und Dokumentation.</p>
-  <ul class="meta"><li>Grundlage: § 8 ArbSchG · § 6 DGUV Vorschrift 1</li><li>Online oder in Präsenz, auch inhouse</li><li>Teilnahmebescheinigung</li></ul>
-  <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b></div><a href="mailto:info@sicherheitsingenieur-omari.de?subject=Anfrage%20Schulung:%20Fremdfirmenkoordinator">Anfragen →</a></div>
-</article>
-<article class="course" data-cat="Elektrotechnik" data-ziel="qualifikation" data-s="elektrotechnisch unterwiesene person (eup) unterweisung für beschäftigte, die unter leitung einer elektrofachkraft einfache elektrotechnische aufgaben übernehmen. dguv vorschrift 3 · din vde 1000-10 elektrotechnik">
-  <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span><span class="badge ziel">Qualifikation</span></div>
-  <h3>Elektrotechnisch unterwiesene Person (EuP)</h3>
-  <p>Unterweisung für Beschäftigte, die unter Leitung einer Elektrofachkraft einfache elektrotechnische Aufgaben übernehmen.</p>
-  <ul class="meta"><li>Grundlage: DGUV Vorschrift 3 · DIN VDE 1000-10</li><li>Online oder in Präsenz, auch inhouse</li><li>Teilnahmebescheinigung</li></ul>
-  <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b></div><a href="mailto:info@sicherheitsingenieur-omari.de?subject=Anfrage%20Schulung:%20Elektrotechnisch%20unterwiesene%20Person%20(EuP)">Anfragen →</a></div>
-</article>
-<article class="course" data-cat="Elektrotechnik" data-ziel="qualifikation" data-s="elektrofachkraft für festgelegte tätigkeiten (efkfft) qualifizierung für gleichartige, wiederkehrende elektrotechnische arbeiten im eigenen betrieb. dguv grundsatz 303-001 elektrotechnik">
-  <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span><span class="badge ziel">Qualifikation</span></div>
-  <h3>Elektrofachkraft für festgelegte Tätigkeiten (EFKffT)</h3>
-  <p>Qualifizierung für gleichartige, wiederkehrende elektrotechnische Arbeiten im eigenen Betrieb.</p>
-  <ul class="meta"><li>Grundlage: DGUV Grundsatz 303-001</li><li>Online oder in Präsenz, auch inhouse</li><li>Teilnahmebescheinigung</li></ul>
-  <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b></div><a href="mailto:info@sicherheitsingenieur-omari.de?subject=Anfrage%20Schulung:%20Elektrofachkraft%20für%20festgelegte%20Tätigkeiten%20(EFKffT)">Anfragen →</a></div>
-</article>
-<article class="course" data-cat="Explosionsschutz &amp; Gefahrstoffe" data-ziel="qualifikation" data-s="fachkundige person: explosionsschutzdokument erstellen von der gefährdungsbeurteilung über die zoneneinteilung bis zum fertigen explosionsschutzdokument. § 6 abs. 9 gefstoffv · trgs 720–725 explosionsschutz &amp; gefahrstoffe">
-  <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span><span class="badge ziel">Qualifikation</span></div>
-  <h3>Fachkundige Person: Explosionsschutzdokument erstellen</h3>
-  <p>Von der Gefährdungsbeurteilung über die Zoneneinteilung bis zum fertigen Explosionsschutzdokument.</p>
-  <ul class="meta"><li>Grundlage: § 6 Abs. 9 GefStoffV · TRGS 720–725</li><li>Online oder in Präsenz, auch inhouse</li><li>Teilnahmebescheinigung</li></ul>
-  <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b></div><a href="mailto:info@sicherheitsingenieur-omari.de?subject=Anfrage%20Schulung:%20Fachkundige%20Person:%20Explosionsschutzdokument%20erstellen">Anfragen →</a></div>
-</article>
-<article class="course" data-cat="Befähigte Personen für Arbeitsmittel" data-ziel="pruefen" data-s="befähigte person für leitern und tritte prüfkriterien, aussonderung und dokumentation bei leitern und tritten. betrsichv · trbs 1203 · dguv information 208-016 befähigte personen für arbeitsmittel">
-  <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span><span class="badge ziel">Prüfbefähigung</span></div>
-  <h3>Befähigte Person für Leitern und Tritte</h3>
-  <p>Prüfkriterien, Aussonderung und Dokumentation bei Leitern und Tritten.</p>
-  <ul class="meta"><li>Grundlage: BetrSichV · TRBS 1203 · DGUV Information 208-016</li><li>Online oder in Präsenz, auch inhouse</li><li>Teilnahmebescheinigung</li></ul>
-  <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b></div><a href="mailto:info@sicherheitsingenieur-omari.de?subject=Anfrage%20Schulung:%20Befähigte%20Person%20für%20Leitern%20und%20Tritte">Anfragen →</a></div>
-</article>
-<article class="course" data-cat="Befähigte Personen für Arbeitsmittel" data-ziel="pruefen" data-s="befähigte person für regale schadensbewertung nach ampelsystem und prüfprotokolle für lagereinrichtungen. betrsichv · din en 15635 befähigte personen für arbeitsmittel">
-  <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span><span class="badge ziel">Prüfbefähigung</span></div>
-  <h3>Befähigte Person für Regale</h3>
-  <p>Schadensbewertung nach Ampelsystem und Prüfprotokolle für Lagereinrichtungen.</p>
-  <ul class="meta"><li>Grundlage: BetrSichV · DIN EN 15635</li><li>Online oder in Präsenz, auch inhouse</li><li>Teilnahmebescheinigung</li></ul>
-  <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b></div><a href="mailto:info@sicherheitsingenieur-omari.de?subject=Anfrage%20Schulung:%20Befähigte%20Person%20für%20Regale">Anfragen →</a></div>
-</article>
+    <div class="courses" id="courses">
+      <article class="course" data-t="praesenz">
+        <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span></div>
+        <h3>Elektrofachkraft für festgelegte Tätigkeiten (EFKffT)</h3>
+        <p>Qualifizierung nach DGUV Grundsatz 303-001 für gleichartige, wiederkehrende elektrotechnische Arbeiten im eigenen Betrieb.</p>
+        <ul class="meta"><li>Theorie und praktische Übungen</li><li>Abschluss mit Prüfung</li><li>Teilnahmebescheinigung</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="praesenz">
+        <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span></div>
+        <h3>Elektrotechnisch unterwiesene Person (EuP)</h3>
+        <p>Unterweisung nach DGUV Vorschrift 3 für Beschäftigte, die unter Leitung einer Elektrofachkraft einfache elektrotechnische Aufgaben übernehmen.</p>
+        <ul class="meta"><li>Rechtliche Grundlagen und Gefahren des Stroms</li><li>Praxisteil im Betrieb möglich</li><li>Teilnahmebescheinigung</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="praesenz">
+        <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span></div>
+        <h3>Befähigte Person für Regale</h3>
+        <p>Qualifizierung zur Prüfung von Lagereinrichtungen nach DIN EN 15635 und BetrSichV.</p>
+        <ul class="meta"><li>Schadensbewertung und Prüfprotokolle</li><li>Praktische Prüfung am Regal</li><li>Teilnahmebescheinigung</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="praesenz">
+        <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span></div>
+        <h3>Befähigte Person für Leitern und Tritte</h3>
+        <p>Qualifizierung zur Prüfung von Leitern und Tritten nach DGUV Information 208-016 und BetrSichV.</p>
+        <ul class="meta"><li>Prüfkriterien und Aussonderung</li><li>Praktische Prüfung</li><li>Teilnahmebescheinigung</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="hybrid">
+        <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span></div>
+        <h3>Unterweisung Explosionsschutz</h3>
+        <p>Grundlagen für Beschäftigte und Führungskräfte in Ex-Bereichen: Zonen, Zündquellen, ATEX-Betriebsmittel und Verhalten im Ex-Bereich.</p>
+        <ul class="meta"><li>Abgestimmt auf Ihr Explosionsschutzdokument</li><li>Auch mehrsprachig möglich</li><li>Unterweisungsnachweis</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="hybrid">
+        <div class="badges"><span class="badge">Online</span><span class="badge praesenz">Präsenz</span></div>
+        <h3>Sicherheitsunterweisung für Stillstände und Fremdfirmen</h3>
+        <p>Kompakte Sicherheitseinweisung für Revisionen, Turnarounds und Fremdfirmen auf Ihrem Werksgelände.</p>
+        <ul class="meta"><li>Erlaubnisscheinverfahren und Freigaben</li><li>Auch mehrsprachig möglich</li><li>Unterweisungsnachweis</li></ul>
+        <div class="price"><div><b style="font-size:1.05rem">Preis auf Anfrage</b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
     </div>
-    <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-dark" href="schulungen.html">Alle 37 Schulungen ansehen →</a><a class="btn" style="border:1.5px solid var(--line)" href="schulungen.html#alle">Kursfinder öffnen</a></div>
+    <p class="note">Termine, Dauer und Preise nenne ich Ihnen auf Anfrage. Alle Schulungen sind online, in Präsenz und als Inhouse-Schulung in Ihrem Betrieb möglich.</p>
+    <div style="margin-top:24px"><a class="btn btn-dark" href="schulungen.html">Alle 37 Kurse &amp; Schulungen ansehen →</a></div>
+  </div>
   </div>
 </section>
 
@@ -144,14 +170,14 @@
     <h2>Sicherheitstechnische Beratung</h2>
     <p class="lead">Meine Fachgebiete aus einer Hand, an den Vorschriften ausgerichtet und abgestimmt auf Ihre Betriebsgröße und Branche.</p>
     <div class="services">
-      <div class="service"><div class="ic">🛡️</div><div><h3>Arbeitssicherheit</h3><p>Betreuung als externe Fachkraft für Arbeitssicherheit nach ASiG und DGUV Vorschrift 2, Gefährdungsbeurteilungen, Begehungen und Unterweisungen.</p></div></div>
-      <div class="service"><div class="ic">💥</div><div><h3>Explosionsschutz</h3><p>Erstellung und Fortschreibung von Explosionsschutzdokumenten, Ex-Zonen-Bewertung und ATEX-Betriebsmittel nach GefStoffV und BetrSichV.</p></div></div>
-      <div class="service"><div class="ic">⚡</div><div><h3>Elektrotechnik</h3><p>Elektrische Sicherheit im Betrieb, Prüfungen nach DGUV Vorschrift 3, Bewertung von Schaltanlagen und Steuerungen (SPS, TIA Portal, WinCC).</p></div></div>
-      <div class="service"><div class="ic">🔧</div><div><h3>Prüfungen von Arbeitsmitteln</h3><p>Prüfung von Regalen, Leitern und Tritten, PSA gegen Absturz, Anschlagmitteln sowie ortsveränderlichen elektrischen Betriebsmitteln nach DGUV Vorschrift 3, mit Prüfprotokoll und Prüfplakette.</p></div></div>
-      <div class="service"><div class="ic">🚑</div><div><h3>Notfall- und Rettungskonzepte</h3><p>Rettungskonzepte für Arbeiten in Höhe, in Behältern und engen Räumen, Notfallorganisation und Begleitung von Sicherheitsübungen.</p></div></div>
-      <div class="service"><div class="ic">🏗️</div><div><h3>SiGeKo &amp; Baustellensicherheit</h3><p>Sicherheits- und Gesundheitsschutzkoordination nach Baustellenverordnung, SiGe-Plan und Unterlage für spätere Arbeiten.</p></div></div>
-      <div class="service"><div class="ic">🔥</div><div><h3>Brand-, Umwelt- &amp; Genehmigungsthemen</h3><p>Prüfung von Brandschutzkonzepten, AwSV-Dokumentationen, Abfallmanagement und Begleitung von BImSchG-Anträgen.</p></div></div>
-      <div class="service"><div class="ic">🏭</div><div><h3>Anlagensicherheit</h3><p>HAZOP- und PHA-Analysen, Bewertung von Anlagenänderungen, Stillstands- und Revisionsbegleitung sowie Prüfungen nach BetrSichV.</p></div></div>
+      <div class="service" id="l-arbeitssicherheit"><div class="ic">🛡️</div><div><h3>Arbeitssicherheit</h3><p>Betreuung als externe Fachkraft für Arbeitssicherheit nach ASiG und DGUV Vorschrift 2, Gefährdungsbeurteilungen, Begehungen und Unterweisungen.</p></div></div>
+      <div class="service" id="l-explosionsschutz"><div class="ic">💥</div><div><h3>Explosionsschutz</h3><p>Erstellung und Fortschreibung von Explosionsschutzdokumenten, Ex-Zonen-Bewertung und ATEX-Betriebsmittel nach GefStoffV und BetrSichV.</p></div></div>
+      <div class="service" id="l-elektrotechnik"><div class="ic">⚡</div><div><h3>Elektrotechnik</h3><p>Elektrische Sicherheit im Betrieb, Prüfungen nach DGUV Vorschrift 3, Bewertung von Schaltanlagen und Steuerungen (SPS, TIA Portal, WinCC).</p></div></div>
+      <div class="service" id="l-pruefungen"><div class="ic">🔧</div><div><h3>Prüfungen von Arbeitsmitteln</h3><p>Prüfung von Regalen, Leitern und Tritten, PSA gegen Absturz, Anschlagmitteln sowie ortsveränderlichen elektrischen Betriebsmitteln nach DGUV Vorschrift 3, mit Prüfprotokoll und Prüfplakette.</p></div></div>
+      <div class="service" id="l-rettung"><div class="ic">🚑</div><div><h3>Notfall- und Rettungskonzepte</h3><p>Rettungskonzepte für Arbeiten in Höhe, in Behältern und engen Räumen, Notfallorganisation und Begleitung von Sicherheitsübungen.</p></div></div>
+      <div class="service" id="l-sigeko"><div class="ic">🏗️</div><div><h3>SiGeKo &amp; Baustellensicherheit</h3><p>Sicherheits- und Gesundheitsschutzkoordination nach Baustellenverordnung, SiGe-Plan und Unterlage für spätere Arbeiten.</p></div></div>
+      <div class="service" id="l-brandschutz"><div class="ic">🔥</div><div><h3>Brand-, Umwelt- &amp; Genehmigungsthemen</h3><p>Prüfung von Brandschutzkonzepten, AwSV-Dokumentationen, Abfallmanagement und Begleitung von BImSchG-Anträgen.</p></div></div>
+      <div class="service" id="l-anlagensicherheit"><div class="ic">🏭</div><div><h3>Anlagensicherheit</h3><p>HAZOP- und PHA-Analysen, Bewertung von Anlagenänderungen, Stillstands- und Revisionsbegleitung sowie Prüfungen nach BetrSichV.</p></div></div>
     </div>
   </div>
 </section>
@@ -222,7 +248,7 @@
   <div class="wrap">
     <div class="cols">
       <div><h4>Sicherheitsingenieur Omari</h4><p>Arbeitssicherheit · Explosionsschutz · Elektrotechnik · Anlagensicherheit<br>Köln · <a href="tel:+491734797683">+49 173 4797683</a></p></div>
-      <div><h4>Navigation</h4><ul><li><a href="schulungen.html">Schulungen</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+      <div><h4>Navigation</h4><ul><li><a href="schulungen.html">Kurse &amp; Schulungen</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#faq">FAQ</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
       <div><h4>Rechtliches</h4><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="#" id="pn-open">Cookie-Hinweis</a></li></ul></div>
     </div>
     <div class="bottom"><span>© 2026 Sicherheitsingenieur Omari</span><span>sicherheitsingenieur-omari.de</span></div>
@@ -230,16 +256,6 @@
 </footer>
 
 <script>
-  document.querySelectorAll('.chip').forEach(function(c){
-    c.addEventListener('click',function(){
-      document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});
-      c.classList.add('active');
-      var f=c.getAttribute('data-f');
-      document.querySelectorAll('.course').forEach(function(k){
-        k.style.display=(f==='alle'||k.getAttribute('data-t')===f)?'':'none';
-      });
-    });
-  });
   document.getElementById('cform').addEventListener('submit',function(e){
     e.preventDefault();
     var d=new FormData(e.target);
@@ -266,6 +282,12 @@ function show(){n.hidden=false}function hide(){n.hidden=true;try{sessionStorage.
 try{if(!sessionStorage.getItem(k))show()}catch(e){show()}
 document.getElementById('pn-ok').addEventListener('click',hide);document.getElementById('pn-x').addEventListener('click',hide);
 var l=document.getElementById('pn-open');if(l)l.addEventListener('click',function(e){e.preventDefault();show()});})();
+</script>
+<script>
+(function(){var h=document.querySelector('header.nav'),b=document.querySelector('.nav-toggle');if(!h||!b)return;
+function zu(){h.classList.remove('open');b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',zu)});})();
 </script>
 <script src="anlage.js?v=2" defer></script>
 </body>

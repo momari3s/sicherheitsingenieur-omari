@@ -219,3 +219,28 @@
 .count{margin:18px 0 0;color:var(--muted);font-size:.9rem}
 nav a[aria-current="page"]{color:var(--brand)}
 @media(max-width:880px){.search-row{grid-template-columns:1fr}.search{flex-direction:column}}
+
+/* Menü */
+header.nav nav>ul{align-items:center}
+header.nav nav>ul>li{position:relative;padding:24px 0}
+nav .has-sub>a::after{content:"";display:inline-block;margin-left:.45rem;width:.4rem;height:.4rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+header.nav nav .sub{display:none;position:absolute;top:100%;left:-18px;min-width:290px;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 24px 50px -24px rgba(13,27,46,.45);z-index:60}
+header.nav nav .has-sub:hover>.sub,header.nav nav .has-sub:focus-within>.sub{display:flex}
+nav .sub a{display:block;padding:.55rem .8rem;border-radius:8px;font-size:.95rem}
+nav .sub a:hover{background:var(--bg)}
+nav .sub b{color:var(--ink)}
+.service{scroll-margin-top:96px}
+section[id]{scroll-margin-top:60px}
+.nav-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:44px;height:44px;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--ink)}
+@media(max-width:1020px){
+  .nav-toggle{display:block;order:3}
+  header.nav .wrap>.btn-dark{margin-left:auto}
+  header.nav nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px 20px;max-height:calc(100vh - 72px);overflow:auto;box-shadow:0 30px 40px -30px rgba(13,27,46,.4)}
+  header.nav.open nav{display:block}
+  header.nav nav>ul{display:flex;flex-direction:column;gap:0;align-items:stretch}
+  header.nav nav>ul>li{padding:0;border-bottom:1px solid var(--line)}
+  header.nav nav>ul>li>a{display:block;padding:.85rem 0;font-weight:600}
+  header.nav nav .sub{display:flex;position:static;border:0;box-shadow:none;padding:0 0 10px 10px;min-width:0}
+  nav .has-sub>a::after{display:none}
+}
+@media(max-width:640px){header.nav .wrap>.btn-dark{display:none}.nav-toggle{margin-left:auto}.logo{font-size:.95rem}.logo small{display:none}}
