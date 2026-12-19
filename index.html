@@ -149,6 +149,18 @@
   footer a:hover{color:#fff}
   footer .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:32px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   @media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+
+  .xp{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+  .xp-col{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .xp h3{font-size:1.15rem;margin-bottom:16px}
+  .timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--accent);display:grid;gap:20px}
+  .timeline li{position:relative;color:var(--muted)}
+  .timeline li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #fff}
+  .timeline span{display:block;font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--brand);text-transform:uppercase}
+  .timeline b{display:block;color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.88rem;color:var(--ink-2)}
+  @media(max-width:880px){.xp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -201,9 +213,9 @@
 <div class="trust">
   <div class="wrap">
     <div class="grid">
-      <div class="item"><div class="ic">🎓</div><div><b>Anerkannte Nachweise</b><span class="ph">[z. B. DGUV, ZFU]</span></div></div>
+      <div class="item"><div class="ic">🎓</div><div><b>Qualifiziert</b><span>SiFa · SiGeKo · Elektroingenieur</span></div></div>
       <div class="item"><div class="ic">💻</div><div><b>Online &amp; Präsenz</b><span>bundesweit verfügbar</span></div></div>
-      <div class="item"><div class="ic">⭐</div><div><b>Bewertungen</b><span class="ph">[z. B. 5,0 bei Google]</span></div></div>
+      <div class="item"><div class="ic">🏭</div><div><b>Industriepraxis</b><span>Chemieparks, Pharma, Logistik, Bahn</span></div></div>
       <div class="item"><div class="ic">📍</div><div><b>Standort</b><span>Köln</span></div></div>
     </div>
   </div>
@@ -267,12 +279,14 @@
   <div class="wrap">
     <div class="eyebrow">Ingenieurleistungen</div>
     <h2>Sicherheitstechnische Beratung</h2>
-    <p class="lead">Vier Fachgebiete aus einer Hand, rechtskonform und abgestimmt auf Ihre Betriebsgröße und Branche.</p>
+    <p class="lead">Meine Fachgebiete aus einer Hand, rechtskonform und abgestimmt auf Ihre Betriebsgröße und Branche.</p>
     <div class="services">
       <div class="service"><div class="ic">🛡️</div><div><h3>Arbeitssicherheit</h3><p>Betreuung als externe Fachkraft für Arbeitssicherheit nach ASiG und DGUV Vorschrift 2, Gefährdungsbeurteilungen, Begehungen und Unterweisungen.</p></div></div>
-      <div class="service"><div class="ic">💥</div><div><h3>Explosionsschutz</h3><p>Explosionsschutzdokument, Zoneneinteilung und Maßnahmen nach GefStoffV und TRGS 720 ff.</p></div></div>
-      <div class="service"><div class="ic">⚡</div><div><h3>Elektrotechnik</h3><p>Elektrische Sicherheit im Betrieb, Organisation der Prüfungen nach DGUV Vorschrift 3 und BetrSichV.</p></div></div>
-      <div class="service"><div class="ic">🏭</div><div><h3>Anlagensicherheit</h3><p>Sicherheitstechnische Bewertung von Maschinen und Anlagen, Prüfkonzepte und Unterstützung bei CE- und BetrSichV-Anforderungen.</p></div></div>
+      <div class="service"><div class="ic">💥</div><div><h3>Explosionsschutz</h3><p>Erstellung und Fortschreibung von Explosionsschutzdokumenten, Ex-Zonen-Bewertung und ATEX-Betriebsmittel nach GefStoffV und BetrSichV.</p></div></div>
+      <div class="service"><div class="ic">⚡</div><div><h3>Elektrotechnik</h3><p>Elektrische Sicherheit im Betrieb, Prüfungen nach DGUV Vorschrift 3, Bewertung von Schaltanlagen und Steuerungen (SPS, TIA Portal, WinCC).</p></div></div>
+      <div class="service"><div class="ic">🏗️</div><div><h3>SiGeKo &amp; Baustellensicherheit</h3><p>Sicherheits- und Gesundheitsschutzkoordination nach Baustellenverordnung, SiGe-Plan und Unterlage für spätere Arbeiten.</p></div></div>
+      <div class="service"><div class="ic">🔥</div><div><h3>Brand-, Umwelt- &amp; Genehmigungsthemen</h3><p>Prüfung von Brandschutzkonzepten, AwSV-Dokumentationen, Abfallmanagement und Begleitung von BImSchG-Anträgen.</p></div></div>
+      <div class="service"><div class="ic">🏭</div><div><h3>Anlagensicherheit</h3><p>HAZOP- und PHA-Analysen, Bewertung von Anlagenänderungen, Stillstands- und Revisionsbegleitung sowie Prüfungen nach BetrSichV.</p></div></div>
     </div>
   </div>
 </section>
@@ -292,17 +306,47 @@
 
 <section id="ueber">
   <div class="wrap about">
-    <div class="portrait"><img src="logo.png" alt="Logo Sicherheitsingenieur Omari" style="width:85%;height:auto"></div>
+    <div class="portrait" style="overflow:hidden;padding:0"><img src="mehdi-omari.jpg" alt="Mehdi Omari, Sicherheitsingenieur" style="width:100%;height:100%;object-fit:cover"></div>
     <div>
       <div class="eyebrow">Persönlich begleitet</div>
-      <h2><span class="ph">[Vorname]</span> Omari</h2>
-      <p class="lead">Als Sicherheitsingenieur verbinde ich technisches Fachwissen mit Rechtsverständnis und echter Betriebspraxis. Ihr Vorteil: ein erreichbarer Ansprechpartner statt einer anonymen Plattform.</p>
+      <h2>Mehdi Omari</h2>
+      <p class="lead">Elektroingenieur, Fachkraft für Arbeitssicherheit und SiGeKo. Als Freiberufler betreue ich Investitionsprojekte, Anlagenstillstände und den laufenden Betrieb in Chemieparks, Pharma- und Logistikstandorten in Nordrhein-Westfalen und darüber hinaus.</p>
       <ul class="checks">
-        <li><span class="tick">✓</span><span class="ph">[Abschluss, z. B. M.Sc. Sicherheitstechnik]</span></li>
-        <li><span class="tick">✓</span>Fachkraft für Arbeitssicherheit</li>
-        <li><span class="tick">✓</span><span class="ph">[Weitere Qualifikation, z. B. SiGeKo, Brandschutzbeauftragter]</span></li>
-        <li><span class="tick">✓</span><span class="ph">[Jahre Erfahrung / Branchen]</span></li>
+        <li><span class="tick">✓</span><span><b>Bachelor Elektrotechnik</b>, Rheinische Fachhochschule Köln</span></li>
+        <li><span class="tick">✓</span><span><b>Fachkraft für Arbeitssicherheit</b> mit Branchenschwerpunkten Bau, Maschinenbau, Metall, Hütten- und Walzwerke sowie Gas, Fernwärme und Wasser</span></li>
+        <li><span class="tick">✓</span><span><b>Sicherheits- und Gesundheitsschutzkoordinator (SiGeKo)</b></span></li>
+        <li><span class="tick">✓</span><span><b>M.Eng. Arbeits-, Betriebs- und Anlagensicherheit</b>, berufsbegleitend an der Rheinischen Hochschule Köln (laufend)</span></li>
       </ul>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:64px">
+    <div class="xp">
+      <div class="xp-col">
+        <h3>Berufserfahrung</h3>
+        <ol class="timeline">
+          <li><span>seit 2026</span><b>HSE Manager (freiberuflich)</b>EHS-Betreuung von Investitionsprojekten in der Pharmaindustrie: Explosionsschutz, Brandschutz, AwSV, BImSchG, HAZOP</li>
+          <li><span>2026</span><b>HSE Manager (freiberuflich)</b>Neubau eines Logistikzentrums: Koordination der Gewerke, Arbeits- und Umweltschutz, Abnahmen und Inbetriebnahme</li>
+          <li><span>2024–2026</span><b>Fachkraft für Arbeitssicherheit (freiberuflich)</b>Projekte, Rahmenverträge und Stillstände in Chemieparks in NRW, u. a. Dormagen, Wesseling, Marl, Herne, Gladbeck und Hürth</li>
+          <li><span>2023–2024</span><b>Projektmanager &amp; Sicherheitsbeauftragter</b>Elektrotechnische Projekte und Explosionsschutz in Prozessanlagen, Stillstandskoordination, BetrSichV-Prüfungen</li>
+          <li><span>2021–2023</span><b>Technischer Prüfer Elektrotechnik</b>Prüfung elektrischer Anlagen und Betriebsmittel in Schienenfahrzeugen</li>
+        </ol>
+      </div>
+      <div class="xp-col">
+        <h3>Kenntnisse</h3>
+        <div class="tags">
+          <span>Gefährdungsbeurteilungen</span><span>Explosionsschutz &amp; ATEX</span><span>HAZOP / PHA</span><span>Brandschutz</span><span>BetrSichV</span><span>GefStoffV</span><span>AwSV</span><span>BImSchG &amp; Störfallrecht</span><span>ISO 45001 / 14001</span><span>Stillstandsplanung</span><span>Notfall- &amp; Rettungskonzepte</span><span>HSE-Audits</span><span>DGUV V3</span><span>SPS: Step 7, TIA Portal, WinCC</span><span>Elektroplanung</span><span>SAP</span>
+        </div>
+        <h3 style="margin-top:28px">Sachkunde</h3>
+        <ul class="meta">
+          <li>Prüfung von Regalen, Leitern und Tritten</li>
+          <li>PSA gegen Absturz (PSAgA), Anschlagmittel</li>
+          <li>Ortsveränderliche Betriebsmittel nach DGUV V3</li>
+          <li>Asbest nach TRGS 519 (theoretische Qualifikation)</li>
+          <li>Arbeiten in Behältern und engen Räumen (DGUV Regel 113-004)</li>
+        </ul>
+        <h3 style="margin-top:28px">Sprachen</h3>
+        <p style="margin:0;color:var(--muted)">Deutsch, Arabisch, Französisch, Englisch. Unterweisungen und Schulungen auch mehrsprachig.</p>
+      </div>
     </div>
   </div>
 </section>
