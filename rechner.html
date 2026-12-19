@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 Fachrechner für Arbeitsschutz und Technik | Sicherheitsingenieur Omari</title>
+<meta name="description" content="Kostenlose Online-Rechner für Arbeitsschutz: DGUV Vorschrift 2, Erste Hilfe, Feuerlöscher, Brandschutzhelfer, Lärm, Vibration, Hitze, Taupunkt, ADR und Ladungssicherung.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div>📞 <a href="tel:+491734797683">+49 173 4797683</a> &nbsp;·&nbsp; ✉️ <a href="mailto:info@sicherheitsingenieur-omari.de">info@sicherheitsingenieur-omari.de</a></div>
+    <div>📍 Köln · bundesweit vor Ort und online</div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <img class="logo-mark" src="logo-icon.png" alt="Logo Sicherheitsingenieur Omari" width="46" height="46">
+      <div>Sicherheits<span style="color:var(--brand)">ingenieur</span> Omari<small>INGENIEURBÜRO &amp; AKADEMIE · KÖLN</small></div>
+    </a>
+    <button type="button" class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue">☰</button>
+    <nav id="hauptmenue" aria-label="Hauptmenü"><ul>
+      <li><a href="index.html">Home</a></li>
+      <li class="has-sub"><a href="schulungen.html">Kurse &amp; Schulungen</a>
+        <ul class="sub">
+          <li><a href="schulungen.html"><b>Alle Kurse &amp; Schulungen</b></a></li>
+          <li><a href="schulungen.html?kat=1#alle">Ausbildung &amp; Qualifikation</a></li>
+          <li><a href="schulungen.html?kat=2#alle">Elektrotechnik</a></li>
+          <li><a href="schulungen.html?kat=3#alle">Explosionsschutz &amp; Gefahrstoffe</a></li>
+          <li><a href="schulungen.html?kat=4#alle">Befähigte Personen für Arbeitsmittel</a></li>
+          <li><a href="schulungen.html?kat=5#alle">Brandschutz</a></li>
+          <li><a href="schulungen.html?kat=6#alle">Baustelle &amp; Transport</a></li>
+          <li><a href="schulungen.html?kat=7#alle">Gesundheit &amp; Organisation</a></li>
+        </ul>
+      </li>
+      <li class="has-sub"><a href="index.html#leistungen">Leistungen</a>
+        <ul class="sub">
+          <li><a href="index.html#l-arbeitssicherheit">Arbeitssicherheit</a></li>
+          <li><a href="index.html#l-explosionsschutz">Explosionsschutz</a></li>
+          <li><a href="index.html#l-elektrotechnik">Elektrotechnik</a></li>
+          <li><a href="index.html#l-pruefungen">Prüfungen von Arbeitsmitteln</a></li>
+          <li><a href="index.html#l-rettung">Notfall- und Rettungskonzepte</a></li>
+          <li><a href="index.html#l-sigeko">SiGeKo &amp; Baustellensicherheit</a></li>
+          <li><a href="index.html#l-brandschutz">Brand-, Umwelt- &amp; Genehmigungsthemen</a></li>
+          <li><a href="index.html#l-anlagensicherheit">Anlagensicherheit</a></li>
+        </ul>
+      </li>
+      <li class="has-sub"><a href="rechner.html" aria-current="page">Rechner</a>
+        <ul class="sub">
+          <li><a href="rechner.html"><b>Alle Rechner</b></a></li>
+          <li><a href="rechner.html?kat=1#auswahl">Arbeitsschutzorganisation</a></li>
+          <li><a href="rechner.html?kat=2#auswahl">Brandschutz</a></li>
+          <li><a href="rechner.html?kat=3#auswahl">Lärm &amp; Vibrationen</a></li>
+          <li><a href="rechner.html?kat=4#auswahl">Klima &amp; Gebäude</a></li>
+          <li><a href="rechner.html?kat=5#auswahl">Gefahrgut &amp; Ladung</a></li>
+          <li><a href="rechner.html?kat=6#auswahl">Ergonomie</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul></nav>
+    <a class="btn btn-dark" href="index.html#kontakt">Beratung anfragen</a>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <canvas id="anlage" class="scene-canvas" aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap" style="grid-template-columns:1fr;padding-bottom:120px!important">
+    <div>
+      <div class="eyebrow"><a href="index.html" style="color:inherit">Startseite</a> › Rechner</div>
+      <h1>13 Fachrechner für <span>Arbeitsschutz</span> und Technik.</h1>
+      <p>Kostenlos, ohne Anmeldung und direkt im Browser. Ihre Eingaben verlassen Ihr Gerät nicht.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#auswahl">Rechner auswählen</a>
+        <a class="btn btn-ghost" href="index.html#kontakt">Beratung anfragen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="auswahl" style="padding-top:72px;padding-bottom:48px">
+  <div class="wrap">
+    <div class="eyebrow">Rechner</div>
+    <h2>Den passenden Rechner auswählen</h2>
+    <p class="lead">Für die schnelle Einschätzung im Betrieb. Die Ergebnisse dienen der Orientierung und ersetzen keine Gefährdungsbeurteilung.</p>
+    <div class="filters" id="rkats"><button class="chip active" data-kat="alle">Alle Rechner</button><button class="chip" data-kat="Arbeitsschutzorganisation">Arbeitsschutzorganisation</button><button class="chip" data-kat="Brandschutz">Brandschutz</button><button class="chip" data-kat="Lärm &amp; Vibrationen">Lärm &amp; Vibrationen</button><button class="chip" data-kat="Klima &amp; Gebäude">Klima &amp; Gebäude</button><button class="chip" data-kat="Gefahrgut &amp; Ladung">Gefahrgut &amp; Ladung</button><button class="chip" data-kat="Ergonomie">Ergonomie</button></div>
+    <div class="tiles rgrid">
+<a class="tile rcard" href="#r-v2" data-kat="Arbeitsschutzorganisation"><div class="emoji" aria-hidden="true">🗂️</div><span class="badge">Arbeitsschutzorganisation</span><h3>DGUV-V2-Einsatzzeiten</h3><p>Grundbetreuung für Betriebsarzt und Fachkraft für Arbeitssicherheit in Stunden pro Jahr.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-eh" data-kat="Arbeitsschutzorganisation"><div class="emoji" aria-hidden="true">⛑️</div><span class="badge">Arbeitsschutzorganisation</span><h3>Erste-Hilfe-Rechner</h3><p>Zahl der Ersthelfer, Verbandkästen, Erste-Hilfe-Raum und Betriebssanitäter.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-az" data-kat="Arbeitsschutzorganisation"><div class="emoji" aria-hidden="true">⏱️</div><span class="badge">Arbeitsschutzorganisation</span><h3>Arbeitszeit, Pausen &amp; Ruhezeit</h3><p>Prüft Arbeitszeit, Mindestpause und Ruhezeit nach dem Arbeitszeitgesetz.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-fl" data-kat="Brandschutz"><div class="emoji" aria-hidden="true">🧯</div><span class="badge">Brandschutz</span><h3>Feuerlöscher &amp; Löschmitteleinheiten</h3><p>Grundausstattung mit Feuerlöschern nach Grundfläche und Geschossen.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-bsh" data-kat="Brandschutz"><div class="emoji" aria-hidden="true">🔥</div><span class="badge">Brandschutz</span><h3>Brandschutzhelfer-Anzahl</h3><p>Wie viele Brandschutzhelfer Sie je Schicht und insgesamt ausbilden sollten.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-laerm" data-kat="Lärm &amp; Vibrationen"><div class="emoji" aria-hidden="true">🔊</div><span class="badge">Lärm &amp; Vibrationen</span><h3>Lärmexpositions-Rechner</h3><p>Tages- und Wochen-Lärmexpositionspegel aus mehreren Tätigkeiten.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-vibha" data-kat="Lärm &amp; Vibrationen"><div class="emoji" aria-hidden="true">🛠️</div><span class="badge">Lärm &amp; Vibrationen</span><h3>Hand-Arm-Vibration A(8)</h3><p>Tagesexposition durch handgeführte Maschinen aus mehreren Tätigkeiten.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-vibgk" data-kat="Lärm &amp; Vibrationen"><div class="emoji" aria-hidden="true">🚜</div><span class="badge">Lärm &amp; Vibrationen</span><h3>Ganzkörper-Vibration A(8)</h3><p>Tagesexposition auf Fahrzeugen und Maschinen, getrennt nach Achsen.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-hitze" data-kat="Klima &amp; Gebäude"><div class="emoji" aria-hidden="true">🌡️</div><span class="badge">Klima &amp; Gebäude</span><h3>Hitze am Arbeitsplatz</h3><p>Ordnet die Raumtemperatur den Stufen der ASR A3.5 zu, mit Hitzeindex.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-tau" data-kat="Klima &amp; Gebäude"><div class="emoji" aria-hidden="true">💧</div><span class="badge">Klima &amp; Gebäude</span><h3>Taupunkt &amp; Schimmelrisiko</h3><p>Taupunkt und kritische Oberflächentemperatur für eine erste Einschätzung.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-adr" data-kat="Gefahrgut &amp; Ladung"><div class="emoji" aria-hidden="true">🚚</div><span class="badge">Gefahrgut &amp; Ladung</span><h3>ADR-1000-Punkte-Rechner</h3><p>Punktesumme für die Freistellung kleiner Gefahrgutmengen je Beförderungseinheit.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-zurr" data-kat="Gefahrgut &amp; Ladung"><div class="emoji" aria-hidden="true">🪢</div><span class="badge">Gefahrgut &amp; Ladung</span><h3>Zurrmittelrechner</h3><p>Zahl der Zurrgurte beim Niederzurren aus Gewicht, Reibung und Zurrwinkel.</p><span class="more">Rechner öffnen →</span></a>
+<a class="tile rcard" href="#r-tisch" data-kat="Ergonomie"><div class="emoji" aria-hidden="true">🪑</div><span class="badge">Ergonomie</span><h3>Schreibtischhöhe</h3><p>Sitzhöhe und Tischhöhe im Sitzen und Stehen passend zur Körpergröße.</p><span class="more">Rechner öffnen →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="rechner" class="soft" style="padding:64px 0" hidden>
+  <div class="wrap">
+<form class="calc" id="r-v2" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Arbeitsschutzorganisation</span><h3>DGUV-V2-Einsatzzeiten</h3><p>Berechnet die Einsatzzeit der Grundbetreuung in der Regelbetreuung. Die Betreuungsgruppe Ihres Betriebs ergibt sich aus dem WZ-Kode in der DGUV Vorschrift 2 Ihres Unfallversicherungsträgers.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="field"><label for="v2-vz">Beschäftigte über 30 Std. pro Woche</label><input type="number" inputmode="decimal" id="v2-vz" min="0" step="1" value="40"></div><div class="field"><label for="v2-t30">Teilzeit bis 30 Std. pro Woche</label><input type="number" inputmode="decimal" id="v2-t30" min="0" step="1" value="0"></div><div class="field"><label for="v2-t20">Teilzeit bis 20 Std. pro Woche</label><input type="number" inputmode="decimal" id="v2-t20" min="0" step="1" value="0"></div><div class="field"><label for="v2-gruppe">Betreuungsgruppe</label><select id="v2-gruppe"><option value="I">Gruppe I (2,5 Std. je Beschäftigtem)</option><option value="II" selected>Gruppe II (1,5 Std. je Beschäftigtem)</option><option value="III">Gruppe III (0,5 Std. je Beschäftigtem)</option></select></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-v2" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> DGUV Vorschrift 2, Anlage 2 · ASiG</p>
+</form>
+<form class="calc" id="r-eh" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Arbeitsschutzorganisation</span><h3>Erste-Hilfe-Rechner</h3><p>Ermittelt die Mindestausstattung der Ersten Hilfe aus der Zahl der anwesenden Versicherten und der Betriebsart.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="field"><label for="eh-n">Gleichzeitig anwesende Versicherte</label><input type="number" inputmode="decimal" id="eh-n" min="1" step="1" value="60"></div><div class="field"><label for="eh-art">Betriebsart</label><select id="eh-art"><option value="verwaltung">Verwaltungs- oder Handelsbetrieb</option><option value="herstellung" selected>Herstellung, Verarbeitung und vergleichbare Betriebe</option><option value="baustelle">Baustelle</option></select></div><div class="field check"><label><input type="checkbox" id="eh-gef"> Besondere Unfallgefahren im Betrieb</label><small>z. B. nach Art, Schwere und Zahl der Unfälle</small></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-eh" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> §§ 25–27 DGUV Vorschrift 1 · ASR A4.3 · DGUV Regel 100-001</p>
+</form>
+<form class="calc" id="r-az" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Arbeitsschutzorganisation</span><h3>Arbeitszeit, Pausen &amp; Ruhezeit</h3><p>Prüft einen Arbeitstag gegen die Grundregeln des Arbeitszeitgesetzes für erwachsene Beschäftigte.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="field"><label for="az-beginn">Arbeitsbeginn</label><input type="time" id="az-beginn" value="07:00"></div><div class="field"><label for="az-ende">Arbeitsende</label><input type="time" id="az-ende" value="16:30"></div><div class="field"><label for="az-pause">Pausen gesamt <span class="unit">Min.</span></label><input type="number" inputmode="decimal" id="az-pause" min="0" step="5" value="45"></div><div class="field"><label for="az-next">Nächster Arbeitsbeginn (optional)</label><input type="time" id="az-next"><small>für die Prüfung der Ruhezeit</small></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-az" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> §§ 3, 4 und 5 ArbZG</p><p class="note" style="margin-top:10px">Abweichungen durch Tarifvertrag, für Jugendliche (JArbSchG), Schwangere oder einzelne Branchen sind nicht berücksichtigt.</p>
+</form>
+<form class="calc" id="r-fl" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Brandschutz</span><h3>Feuerlöscher &amp; Löschmitteleinheiten</h3><p>Ermittelt die Löschmitteleinheiten und die Zahl der Feuerlöscher für die Grundausstattung einer Arbeitsstätte bei normaler Brandgefährdung.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="field"><label for="fl-a">Grundfläche aller Ebenen <span class="unit">m²</span></label><input type="number" inputmode="decimal" id="fl-a" min="1" step="1" value="450"></div><div class="field"><label for="fl-g">Zahl der Geschosse</label><input type="number" inputmode="decimal" id="fl-g" min="1" step="1" value="1"></div><div class="field"><label for="fl-le">Löschvermögen je Feuerlöscher</label><select id="fl-le"><option value="6" selected>6 LE (21A / 113B)</option><option value="9">9 LE (27A / 144B)</option><option value="10">10 LE (34A)</option><option value="12">12 LE (43A / 183B)</option><option value="15">15 LE (55A / 233B)</option></select></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-fl" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> ASR A2.2 „Maßnahmen gegen Brände“, Tabellen 2 und 3</p>
+</form>
+<form class="calc" id="r-bsh" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Brandschutz</span><h3>Brandschutzhelfer-Anzahl</h3><p>Berechnet die Zahl der Brandschutzhelfer mit Schichten und einer Reserve für Abwesenheiten.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="field"><label for="bsh-n">Anwesende Beschäftigte je Schicht</label><input type="number" inputmode="decimal" id="bsh-n" min="1" step="1" value="80"></div><div class="field"><label for="bsh-q">Brandgefährdung</label><select id="bsh-q"><option value="5" selected>normal (5 %)</option><option value="10">erhöht (10 % als Orientierung)</option></select></div><div class="field"><label for="bsh-s">Zahl der Schichten</label><input type="number" inputmode="decimal" id="bsh-s" min="1" step="1" value="1"></div><div class="field"><label for="bsh-ab">Reserve für Abwesenheit <span class="unit">%</span></label><input type="number" inputmode="decimal" id="bsh-ab" min="0" step="5" value="25"></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-bsh" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> ASR A2.2, Abschnitt 7.3 · DGUV Information 205-023</p>
+</form>
+<form class="calc" id="r-laerm" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Lärm &amp; Vibrationen</span><h3>Lärmexpositions-Rechner</h3><p>Fasst die Schalldruckpegel mehrerer Tätigkeiten zum Tages-Lärmexpositionspegel zusammen und ordnet ihn den Auslösewerten zu.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="rows-wrap"><table class="rows"><thead><tr><th>Tätigkeit</th><th>Pegel L<sub>pAeq</sub> in dB(A)</th><th>Dauer in Std.</th></tr></thead><tbody><tr><td><input type="text" aria-label="Tätigkeit 1" placeholder="Trennschleifen" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="laerm-l1" step="0.1" min="0" aria-label="Pegel LpAeq in dB(A), Zeile 1" value="92"></td><td><input type="number" inputmode="decimal" id="laerm-t1" step="0.05" min="0" aria-label="Dauer in Std., Zeile 1" value="1.5"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 2" placeholder="Montage" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="laerm-l2" step="0.1" min="0" aria-label="Pegel LpAeq in dB(A), Zeile 2" value="85"></td><td><input type="number" inputmode="decimal" id="laerm-t2" step="0.05" min="0" aria-label="Dauer in Std., Zeile 2" value="3"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 3" placeholder="Büro" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="laerm-l3" step="0.1" min="0" aria-label="Pegel LpAeq in dB(A), Zeile 3" value="70"></td><td><input type="number" inputmode="decimal" id="laerm-t3" step="0.05" min="0" aria-label="Dauer in Std., Zeile 3" value="3.5"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 4" placeholder="" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="laerm-l4" step="0.1" min="0" aria-label="Pegel LpAeq in dB(A), Zeile 4"></td><td><input type="number" inputmode="decimal" id="laerm-t4" step="0.05" min="0" aria-label="Dauer in Std., Zeile 4"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 5" placeholder="" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="laerm-l5" step="0.1" min="0" aria-label="Pegel LpAeq in dB(A), Zeile 5"></td><td><input type="number" inputmode="decimal" id="laerm-t5" step="0.05" min="0" aria-label="Dauer in Std., Zeile 5"></td></tr></tbody></table></div><div class="field"><label for="laerm-tage">Arbeitstage pro Woche</label><input type="number" inputmode="decimal" id="laerm-tage" min="1" max="7" step="1" value="5"></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-laerm" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> § 6 LärmVibrationsArbSchV · TRLV Lärm · DIN EN ISO 9612</p>
+</form>
+<form class="calc" id="r-vibha" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Lärm &amp; Vibrationen</span><h3>Hand-Arm-Vibration A(8)</h3><p>Berechnet den Tages-Vibrationsexpositionswert A(8) für Hand-Arm-Vibrationen.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="rows-wrap"><table class="rows"><thead><tr><th>Tätigkeit</th><th>Schwingungsgesamtwert a<sub>hv</sub> in m/s²</th><th>Dauer in Std.</th></tr></thead><tbody><tr><td><input type="text" aria-label="Tätigkeit 1" placeholder="Winkelschleifer" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="vibha-a1" step="0.1" min="0" aria-label="Schwingungsgesamtwert ahv in m/s², Zeile 1" value="6.5"></td><td><input type="number" inputmode="decimal" id="vibha-t1" step="0.05" min="0" aria-label="Dauer in Std., Zeile 1" value="1"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 2" placeholder="Schlagschrauber" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="vibha-a2" step="0.1" min="0" aria-label="Schwingungsgesamtwert ahv in m/s², Zeile 2" value="3"></td><td><input type="number" inputmode="decimal" id="vibha-t2" step="0.05" min="0" aria-label="Dauer in Std., Zeile 2" value="2"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 3" placeholder="" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="vibha-a3" step="0.1" min="0" aria-label="Schwingungsgesamtwert ahv in m/s², Zeile 3"></td><td><input type="number" inputmode="decimal" id="vibha-t3" step="0.05" min="0" aria-label="Dauer in Std., Zeile 3"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 4" placeholder="" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="vibha-a4" step="0.1" min="0" aria-label="Schwingungsgesamtwert ahv in m/s², Zeile 4"></td><td><input type="number" inputmode="decimal" id="vibha-t4" step="0.05" min="0" aria-label="Dauer in Std., Zeile 4"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 5" placeholder="" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="vibha-a5" step="0.1" min="0" aria-label="Schwingungsgesamtwert ahv in m/s², Zeile 5"></td><td><input type="number" inputmode="decimal" id="vibha-t5" step="0.05" min="0" aria-label="Dauer in Std., Zeile 5"></td></tr></tbody></table></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-vibha" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> § 9 LärmVibrationsArbSchV · TRLV Vibrationen · DIN EN ISO 5349</p>
+</form>
+<form class="calc" id="r-vibgk" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Lärm &amp; Vibrationen</span><h3>Ganzkörper-Vibration A(8)</h3><p>Berechnet A(8) für Ganzkörper-Vibrationen je Achse. Maßgeblich ist der höchste Wert.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="rows-wrap"><table class="rows"><thead><tr><th>Tätigkeit</th><th>a<sub>wx</sub> in m/s²</th><th>a<sub>wy</sub> in m/s²</th><th>a<sub>wz</sub> in m/s²</th><th>Dauer in Std.</th></tr></thead><tbody><tr><td><input type="text" aria-label="Tätigkeit 1" placeholder="Gabelstapler" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="vibgk-x1" step="0.05" min="0" aria-label="awx in m/s², Zeile 1" value="0.4"></td><td><input type="number" inputmode="decimal" id="vibgk-y1" step="0.05" min="0" aria-label="awy in m/s², Zeile 1" value="0.35"></td><td><input type="number" inputmode="decimal" id="vibgk-z1" step="0.05" min="0" aria-label="awz in m/s², Zeile 1" value="0.7"></td><td><input type="number" inputmode="decimal" id="vibgk-t1" step="0.05" min="0" aria-label="Dauer in Std., Zeile 1" value="5"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 2" placeholder="" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="vibgk-x2" step="0.05" min="0" aria-label="awx in m/s², Zeile 2"></td><td><input type="number" inputmode="decimal" id="vibgk-y2" step="0.05" min="0" aria-label="awy in m/s², Zeile 2"></td><td><input type="number" inputmode="decimal" id="vibgk-z2" step="0.05" min="0" aria-label="awz in m/s², Zeile 2"></td><td><input type="number" inputmode="decimal" id="vibgk-t2" step="0.05" min="0" aria-label="Dauer in Std., Zeile 2"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 3" placeholder="" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="vibgk-x3" step="0.05" min="0" aria-label="awx in m/s², Zeile 3"></td><td><input type="number" inputmode="decimal" id="vibgk-y3" step="0.05" min="0" aria-label="awy in m/s², Zeile 3"></td><td><input type="number" inputmode="decimal" id="vibgk-z3" step="0.05" min="0" aria-label="awz in m/s², Zeile 3"></td><td><input type="number" inputmode="decimal" id="vibgk-t3" step="0.05" min="0" aria-label="Dauer in Std., Zeile 3"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 4" placeholder="" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="vibgk-x4" step="0.05" min="0" aria-label="awx in m/s², Zeile 4"></td><td><input type="number" inputmode="decimal" id="vibgk-y4" step="0.05" min="0" aria-label="awy in m/s², Zeile 4"></td><td><input type="number" inputmode="decimal" id="vibgk-z4" step="0.05" min="0" aria-label="awz in m/s², Zeile 4"></td><td><input type="number" inputmode="decimal" id="vibgk-t4" step="0.05" min="0" aria-label="Dauer in Std., Zeile 4"></td></tr><tr><td><input type="text" aria-label="Tätigkeit 5" placeholder="" autocomplete="off"></td><td><input type="number" inputmode="decimal" id="vibgk-x5" step="0.05" min="0" aria-label="awx in m/s², Zeile 5"></td><td><input type="number" inputmode="decimal" id="vibgk-y5" step="0.05" min="0" aria-label="awy in m/s², Zeile 5"></td><td><input type="number" inputmode="decimal" id="vibgk-z5" step="0.05" min="0" aria-label="awz in m/s², Zeile 5"></td><td><input type="number" inputmode="decimal" id="vibgk-t5" step="0.05" min="0" aria-label="Dauer in Std., Zeile 5"></td></tr></tbody></table></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-vibgk" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> § 9 LärmVibrationsArbSchV · TRLV Vibrationen · ISO 2631-1</p>
+</form>
+<form class="calc" id="r-hitze" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Klima &amp; Gebäude</span><h3>Hitze am Arbeitsplatz</h3><p>Zeigt, welche Pflichten bei hohen Raumtemperaturen im Sommer gelten, und berechnet auf Wunsch den Hitzeindex.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="field"><label for="hitze-t">Lufttemperatur im Raum <span class="unit">°C</span></label><input type="number" inputmode="decimal" id="hitze-t" step="0.5" value="31"></div><div class="field"><label for="hitze-rh">Relative Luftfeuchte (optional) <span class="unit">%</span></label><input type="number" inputmode="decimal" id="hitze-rh" min="1" max="100" step="1" value="50"></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-hitze" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> ASR A3.5 „Raumtemperatur“, Abschnitt 4.4</p>
+</form>
+<form class="calc" id="r-tau" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Klima &amp; Gebäude</span><h3>Taupunkt &amp; Schimmelrisiko</h3><p>Berechnet den Taupunkt der Raumluft und die Oberflächentemperatur, unter der Schimmel wachsen kann.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="field"><label for="tau-t">Lufttemperatur im Raum <span class="unit">°C</span></label><input type="number" inputmode="decimal" id="tau-t" step="0.5" value="20"></div><div class="field"><label for="tau-rh">Relative Luftfeuchte <span class="unit">%</span></label><input type="number" inputmode="decimal" id="tau-rh" min="1" max="100" step="1" value="55"></div><div class="field"><label for="tau-ts">Oberflächentemperatur der Wand (optional) <span class="unit">°C</span></label><input type="number" inputmode="decimal" id="tau-ts" step="0.5"></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-tau" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> Magnus-Formel · DIN 4108-2 (Kriterium 80 % Oberflächenfeuchte)</p>
+</form>
+<form class="calc" id="r-adr" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Gefahrgut &amp; Ladung</span><h3>ADR-1000-Punkte-Rechner</h3><p>Addiert die Mengen je Beförderungskategorie mit den Faktoren aus 1.1.3.6 ADR. Die Kategorie Ihrer Güter steht in Tabelle A, Spalte 15, oder im Sicherheitsdatenblatt (Abschnitt 14).</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="field"><label for="adr-k1">Kategorie 1 (Faktor 50) <span class="unit">kg oder l</span></label><input type="number" inputmode="decimal" id="adr-k1" min="0" step="0.1"></div><div class="field"><label for="adr-k1s">Kategorie 1, Sonderfälle mit Faktor 20 <span class="unit">kg oder l</span></label><input type="number" inputmode="decimal" id="adr-k1s" min="0" step="0.1"><small>UN 0081, 0082, 0084, 0241, 0331, 0332, 0482, 1005 und 1017</small></div><div class="field"><label for="adr-k2">Kategorie 2 (Faktor 3) <span class="unit">kg oder l</span></label><input type="number" inputmode="decimal" id="adr-k2" min="0" step="0.1" value="120"></div><div class="field"><label for="adr-k3">Kategorie 3 (Faktor 1) <span class="unit">kg oder l</span></label><input type="number" inputmode="decimal" id="adr-k3" min="0" step="0.1" value="200"></div><div class="field"><label for="adr-k4">Kategorie 4 (unbegrenzt) <span class="unit">kg oder l</span></label><input type="number" inputmode="decimal" id="adr-k4" min="0" step="0.1"></div><div class="field check"><label><input type="checkbox" id="adr-k0"> Es sind Güter der Kategorie 0 dabei</label></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-adr" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> ADR, Unterabschnitt 1.1.3.6</p>
+</form>
+<form class="calc" id="r-zurr" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Gefahrgut &amp; Ladung</span><h3>Zurrmittelrechner</h3><p>Schätzt die Zahl der Zurrmittel, die eine Ladung beim Niederzurren gegen Verrutschen sichern.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="field"><label for="zurr-m">Gewicht der Ladung <span class="unit">kg</span></label><input type="number" inputmode="decimal" id="zurr-m" min="1" step="10" value="2000"></div><div class="field"><label for="zurr-mu">Gleitreibbeiwert μ</label><select id="zurr-mu"><option value="0.2">0,20 (z. B. Metall auf Holz, glatte Flächen)</option><option value="0.3" selected>0,30 (z. B. Palette auf Siebdruckboden)</option><option value="0.4">0,40</option><option value="0.45">0,45 (z. B. Schnittholz auf Holz)</option><option value="0.6">0,60 (rutschhemmende Matte)</option></select></div><div class="field"><label for="zurr-al">Zurrwinkel zur Ladefläche <span class="unit">°</span></label><input type="number" inputmode="decimal" id="zurr-al" min="30" max="90" step="1" value="60"></div><div class="field"><label for="zurr-stf">Vorspannkraft S<sub>TF</sub> je Zurrmittel <span class="unit">daN</span></label><input type="number" inputmode="decimal" id="zurr-stf" min="50" step="10" value="350"><small>steht auf dem Etikett des Zurrgurts</small></div><div class="field check"><label><input type="checkbox" id="zurr-form"> Ladung liegt formschlüssig an der Stirnwand an</label></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-zurr" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> DIN EN 12195-1:2011 · § 22 StVO · VDI 2700</p>
+</form>
+<form class="calc" id="r-tisch" hidden novalidate>
+  <div class="calc-head"><div><span class="badge">Ergonomie</span><h3>Schreibtischhöhe</h3><p>Gibt Richtwerte für die Einstellung von Stuhl und Tisch am Bildschirmarbeitsplatz.</p></div><a class="calc-back" href="#auswahl">← Alle Rechner</a></div>
+  <div class="calc-body">
+    <div class="calc-form"><div class="field"><label for="tisch-h">Körpergröße <span class="unit">cm</span></label><input type="number" inputmode="decimal" id="tisch-h" min="120" max="220" step="1" value="175"></div></div>
+    <div class="calc-out"><div class="eyebrow">Ergebnis</div><div id="o-tisch" aria-live="polite"></div></div>
+  </div>
+  <p class="calc-basis"><b>Grundlage:</b> ArbStättV Anhang 6 · DGUV Information 215-410</p>
+</form>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="eyebrow">So geht es</div>
+    <h2>Die Rechner richtig nutzen</h2>
+    <div class="steps" style="grid-template-columns:repeat(3,1fr)">
+      <div class="step"><h3>Rechner wählen</h3><p>Wählen Sie das Thema und prüfen Sie, ob die genannte Grundlage zu Ihrem Fall passt.</p></div>
+      <div class="step"><h3>Vollständig eingeben</h3><p>Nutzen Sie gemessene oder belegte Werte. Geschätzte Eingaben liefern nur geschätzte Ergebnisse.</p></div>
+      <div class="step"><h3>Ergebnis einordnen</h3><p>Übernehmen Sie das Ergebnis in Ihre Gefährdungsbeurteilung und prüfen Sie die Besonderheiten Ihres Betriebs.</p></div>
+    </div>
+    <p class="note"><b>Wichtiger Hinweis:</b> Die Rechner liefern Orientierungswerte auf Basis der genannten Vorschriften und Normen. Sie ersetzen keine Gefährdungsbeurteilung, keine Messung, keine fachliche Planung und keine Rechtsberatung. Maßgeblich sind immer die aktuell gültigen Vorschriften und die Vorgaben Ihres Unfallversicherungsträgers. Alle Angaben ohne Gewähr.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <div class="eyebrow" style="color:var(--brand-2)">Vom Ergebnis zur Lösung</div>
+        <h2>Der Rechner zeigt Handlungsbedarf?</h2>
+        <p class="lead">Ich unterstütze Sie bei der Gefährdungsbeurteilung, bei Messungen und bei der Umsetzung der Maßnahmen.</p>
+      </div>
+      <div class="info" style="align-self:center">
+        <div>📞 <a href="tel:+491734797683">+49 173 4797683</a></div>
+        <div>✉️ <a href="mailto:info@sicherheitsingenieur-omari.de?subject=Anfrage%20zu%20einem%20Rechner-Ergebnis">info@sicherheitsingenieur-omari.de</a></div>
+        <div>📍 Köln, online und vor Ort bundesweit</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Sicherheitsingenieur Omari</h4><p>Arbeitssicherheit · Explosionsschutz · Elektrotechnik · Anlagensicherheit<br>Köln · <a href="tel:+491734797683">+49 173 4797683</a></p></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html">Startseite</a></li><li><a href="schulungen.html">Kurse &amp; Schulungen</a></li><li><a href="index.html#leistungen">Leistungen</a></li><li><a href="rechner.html">Rechner</a></li><li><a href="index.html#kontakt">Kontakt</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="#" id="pn-open">Cookie-Hinweis</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© 2026 Sicherheitsingenieur Omari</span><span>sicherheitsingenieur-omari.de</span></div>
+  </div>
+</footer>
+<div id="privacy-notice" class="pn" role="dialog" aria-live="polite" aria-label="Hinweis zu Cookies und Datenschutz" hidden>
+  <div class="pn-icon" aria-hidden="true">🍪</div>
+  <div class="pn-text">
+    <b>Cookies &amp; Datenschutz</b>
+    <p>Diese Webseite verwendet <strong>keine Cookies</strong>, kein Tracking und keine externen Dienste wie Google Fonts, Karten oder Videos. Es gibt deshalb nichts, dem Sie zustimmen müssten. Details finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  </div>
+  <div class="pn-actions">
+    <button type="button" class="btn btn-primary" id="pn-ok">Verstanden</button>
+    <a class="btn pn-more" href="datenschutz.html">Datenschutz</a>
+  </div>
+  <button type="button" class="pn-close" id="pn-x" aria-label="Hinweis schließen">×</button>
+</div>
+<script>
+(function(){var n=document.getElementById('privacy-notice');var k='pn-gesehen';
+function show(){n.hidden=false}function hide(){n.hidden=true;try{sessionStorage.setItem(k,'1')}catch(e){}}
+try{if(!sessionStorage.getItem(k))show()}catch(e){show()}
+document.getElementById('pn-ok').addEventListener('click',hide);document.getElementById('pn-x').addEventListener('click',hide);
+var l=document.getElementById('pn-open');if(l)l.addEventListener('click',function(e){e.preventDefault();show()});})();
+</script>
+<script src="rechner.js?v=1" defer></script>
+<script>
+(function(){var h=document.querySelector('header.nav'),b=document.querySelector('.nav-toggle');if(!h||!b)return;
+function zu(){h.classList.remove('open');b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',zu)});})();
+</script>
+<script src="anlage.js?v=2" defer></script>
+</body>
+</html>
