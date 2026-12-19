@@ -43,7 +43,7 @@
 
   /* Hero */
   .hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,rgba(242,183,5,.22),transparent 60%),linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 100%);color:#e2e8f0}
-  .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
   .hero .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:110px;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
   .hero .eyebrow{color:var(--brand-2)}
   .hero h1{color:#fff;font-size:clamp(2.3rem,5vw,3.8rem);letter-spacing:-.02em;margin:.6rem 0 1.1rem}
@@ -161,6 +161,35 @@
   .tags{display:flex;flex-wrap:wrap;gap:8px}
   .tags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.88rem;color:var(--ink-2)}
   @media(max-width:880px){.xp{grid-template-columns:1fr}}
+
+  /* Animierte Petrochemie-Szene */
+  .scene{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:0;pointer-events:none}
+  .scene svg{width:100%;height:100%;display:block}
+  .hero .wrap{padding-bottom:200px}
+  .far{fill:#1d3557;opacity:.55}
+  .near{fill:#0a1626}
+  .edge{stroke:#2b4a75;stroke-width:1.2;fill:none;opacity:.7}
+  .flow{stroke:#f2b705;stroke-width:3;fill:none;stroke-dasharray:14 18;animation:flow 2.2s linear infinite;opacity:.85}
+  .flow.slow{animation-duration:3.6s;opacity:.55;stroke-width:2}
+  @keyframes flow{to{stroke-dashoffset:-64}}
+  .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .18s ease-in-out infinite alternate}
+  .flame.inner{animation-duration:.13s}
+  @keyframes flick{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.92,1.12) skewX(3deg)}100%{transform:scale(1.06,.9) skewX(-3deg)}}
+  .glow{animation:glow 1.6s ease-in-out infinite alternate}
+  @keyframes glow{from{opacity:.35}to{opacity:.7}}
+  .puff{fill:#cbd5e1;opacity:0;animation:puff 7s ease-out infinite}
+  @keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.28}100%{transform:translate(60px,-150px) scale(2.4);opacity:0}}
+  .beacon{fill:#ef4444;animation:blink 1.4s steps(1) infinite}
+  @keyframes blink{50%{opacity:.1}}
+  .window{fill:#f2b705;opacity:.0;animation:win 6s ease-in-out infinite}
+  @keyframes win{20%,60%{opacity:.75}}
+  .worker{animation:walk 26s linear infinite}
+  @keyframes walk{from{transform:translateX(-60px)}to{transform:translateX(1500px)}}
+  .worker .leg{transform-box:fill-box;transform-origin:50% 0;animation:leg .5s ease-in-out infinite alternate}
+  .worker .leg.b{animation-delay:-.5s}
+  @keyframes leg{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+  @media (prefers-reduced-motion: reduce){.scene *{animation:none!important}.puff{opacity:.15}}
+  @media(max-width:880px){.scene{height:38%}.hero .wrap{padding-bottom:150px}}
 </style>
 </head>
 <body>
@@ -189,6 +218,78 @@
 </header>
 
 <section class="hero" style="padding:0">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="fg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2b705" stop-opacity=".9"/><stop offset="1" stop-color="#f2b705" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f59e0b"/><stop offset=".6" stop-color="#f2b705"/><stop offset="1" stop-color="#fde68a"/></linearGradient>
+      </defs>
+      <!-- hintere Silhouette -->
+      <g class="far">
+        <rect x="40" y="250" width="40" height="170"/><rect x="95" y="210" width="28" height="210"/>
+        <circle cx="210" cy="330" r="55"/><rect x="200" y="380" width="20" height="40"/>
+        <rect x="300" y="170" width="34" height="250"/><rect x="345" y="230" width="22" height="190"/>
+        <rect x="520" y="280" width="140" height="140"/><rect x="700" y="200" width="30" height="220"/>
+        <circle cx="900" cy="340" r="48"/><rect x="980" y="150" width="26" height="270"/><rect x="1015" y="240" width="40" height="180"/>
+        <rect x="1180" y="260" width="120" height="160"/><rect x="1330" y="190" width="30" height="230"/>
+      </g>
+      <!-- Rauch / Dampf -->
+      <g>
+        <circle class="puff" cx="109" cy="200" r="14"/><circle class="puff" cx="109" cy="200" r="14" style="animation-delay:-2.3s"/><circle class="puff" cx="109" cy="200" r="14" style="animation-delay:-4.6s"/>
+        <circle class="puff" cx="993" cy="140" r="14" style="animation-delay:-1.2s"/><circle class="puff" cx="993" cy="140" r="14" style="animation-delay:-3.5s"/><circle class="puff" cx="993" cy="140" r="14" style="animation-delay:-5.8s"/>
+        <circle class="puff" cx="1345" cy="180" r="12" style="animation-delay:-.6s"/><circle class="puff" cx="1345" cy="180" r="12" style="animation-delay:-3.9s"/>
+      </g>
+      <!-- Fackel -->
+      <g transform="translate(1240 0)">
+        <rect x="-4" y="120" width="8" height="300" class="near"/>
+        <path d="M-18 420 L0 140 L18 420" class="edge"/>
+        <circle cx="0" cy="105" r="46" fill="url(#fg)" class="glow"/>
+        <path class="flame" d="M0 60 C14 80 16 98 9 116 C6 122 -6 122 -9 116 C-16 98 -12 80 0 60Z" fill="url(#fl)"/>
+        <path class="flame inner" d="M0 84 C6 96 7 106 3 116 C1 119 -3 119 -4 116 C-7 106 -5 96 0 84Z" fill="#fff7d6"/>
+      </g>
+      <!-- vordere Anlage -->
+      <g class="near">
+        <!-- Kolonnen -->
+        <rect x="380" y="120" width="44" height="300" rx="20"/><rect x="440" y="170" width="34" height="250" rx="16"/>
+        <rect x="760" y="140" width="40" height="280" rx="18"/>
+        <!-- Kugeltanks -->
+        <circle cx="620" cy="352" r="50"/><rect x="590" y="390" width="8" height="30"/><rect x="642" y="390" width="8" height="30"/>
+        <circle cx="1100" cy="356" r="46"/><rect x="1072" y="392" width="8" height="28"/><rect x="1120" y="392" width="8" height="28"/>
+        <!-- Tanks -->
+        <rect x="160" y="330" width="120" height="90" rx="6"/><rect x="860" y="320" width="110" height="100" rx="6"/>
+        <!-- Kamin -->
+        <rect x="96" y="200" width="26" height="220"/>
+        <rect x="982" y="140" width="22" height="280"/>
+        <rect x="1336" y="180" width="18" height="240"/>
+        <!-- Rohrbrücke -->
+        <rect x="0" y="372" width="1440" height="6"/><rect x="0" y="396" width="1440" height="24"/>
+      </g>
+      <!-- Plattformen / Kanten -->
+      <g class="edge">
+        <path d="M376 180h52M376 240h52M376 300h52M436 220h42M436 280h42M756 200h48M756 270h48M756 340h48"/>
+        <path d="M402 120v-20M457 170v-16M780 140v-22"/>
+        <path d="M570 352h100M1054 356h92"/>
+      </g>
+      <!-- Positionslichter -->
+      <circle class="beacon" cx="402" cy="98" r="3.5"/><circle class="beacon" cx="780" cy="116" r="3.5" style="animation-delay:-.7s"/><circle class="beacon" cx="993" cy="137" r="3" style="animation-delay:-.3s"/><circle class="beacon" cx="1345" cy="177" r="3" style="animation-delay:-1s"/>
+      <!-- beleuchtete Fenster -->
+      <rect class="window" x="392" y="200" width="6" height="6"/><rect class="window" x="452" y="250" width="6" height="6" style="animation-delay:-2s"/><rect class="window" x="772" y="300" width="6" height="6" style="animation-delay:-4s"/><rect class="window" x="200" y="360" width="8" height="6" style="animation-delay:-1s"/><rect class="window" x="900" y="350" width="8" height="6" style="animation-delay:-3s"/>
+      <!-- Produktfluss in Leitungen -->
+      <path class="flow" d="M0 384 H380 V300 H424 M474 384 H600 M640 384 H760 V230 H800 M800 384 H1080 M1120 384 H1240 V300"/>
+      <path class="flow slow" d="M0 364 H160 M280 364 H560 M680 364 H860 M970 364 H1440"/>
+      <!-- Arbeiter mit Helm -->
+      <g class="worker" transform="translate(0 0)">
+        <g transform="translate(0 338)">
+          <rect class="leg" x="-5" y="22" width="4" height="14" fill="#0a1626"/>
+          <rect class="leg b" x="1" y="22" width="4" height="14" fill="#0a1626"/>
+          <rect x="-7" y="6" width="14" height="18" rx="3" fill="#f2b705"/>
+          <rect x="-7" y="13" width="14" height="2.5" fill="#e2e8f0"/>
+          <circle cx="0" cy="0" r="5" fill="#cbd5e1"/>
+          <path d="M-7 -1 A7 6 0 0 1 7 -1 Z" fill="#f2b705"/><rect x="-8" y="-2" width="16" height="2" fill="#f2b705"/>
+        </g>
+      </g>
+    </svg>
+  </div>
   <div class="wrap">
     <div>
       <div class="eyebrow">Arbeitssicherheit · Explosionsschutz · Elektrotechnik · Anlagensicherheit</div>
