@@ -3,117 +3,363 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omari – Sicherheitsingenieur | Arbeitssicherheit &amp; Gefährdungsbeurteilung</title>
-<meta name="description" content="Sicherheitsingenieur und Fachkraft für Arbeitssicherheit: Beratung, Gefährdungsbeurteilungen, Unterweisungen und sicherheitstechnische Betreuung für Unternehmen.">
+<title>Sicherheitsingenieur Omari | Ingenieurbüro &amp; Akademie für Arbeitssicherheit</title>
+<meta name="description" content="Ingenieurbüro und Akademie für Arbeitssicherheit: sicherheitstechnische Betreuung, Gefährdungsbeurteilungen und anerkannte Schulungen online und in Präsenz.">
 <style>
-  :root { --blue:#0d3b66; --accent:#f4a259; --text:#1f2933; --muted:#5f6b7a; --bg:#f6f8fb; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text); line-height:1.6; }
-  a { color:var(--blue); }
-  header { background:var(--blue); color:#fff; }
-  nav { max-width:1080px; margin:auto; display:flex; justify-content:space-between; align-items:center; padding:18px 24px; flex-wrap:wrap; gap:12px; }
-  nav .logo { font-weight:700; font-size:1.15rem; letter-spacing:.3px; }
-  nav .logo span { color:var(--accent); }
-  nav ul { list-style:none; display:flex; gap:22px; margin:0; padding:0; flex-wrap:wrap; }
-  nav a { color:#fff; text-decoration:none; opacity:.9; }
-  nav a:hover { opacity:1; text-decoration:underline; }
-  .hero { max-width:1080px; margin:auto; padding:72px 24px 88px; }
-  .hero h1 { font-size:clamp(2rem,4.5vw,3rem); margin:0 0 16px; line-height:1.2; }
-  .hero p { font-size:1.15rem; max-width:640px; opacity:.92; }
-  .btn { display:inline-block; background:var(--accent); color:#1f2933; padding:13px 26px; border-radius:6px; font-weight:600; text-decoration:none; margin-top:20px; }
-  section { padding:72px 24px; }
-  section.alt { background:var(--bg); }
-  .wrap { max-width:1080px; margin:auto; }
-  h2 { font-size:1.9rem; margin:0 0 12px; color:var(--blue); }
-  .lead { color:var(--muted); max-width:680px; margin-bottom:36px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; }
-  .card { background:#fff; border:1px solid #e3e8ef; border-radius:10px; padding:24px; }
-  .card h3 { margin:0 0 8px; font-size:1.1rem; }
-  .card p { margin:0; color:var(--muted); }
-  .icon { font-size:1.7rem; margin-bottom:10px; }
-  .two { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
-  @media (max-width:760px){ .two { grid-template-columns:1fr; } }
-  ul.check { padding-left:0; list-style:none; }
-  ul.check li { padding-left:28px; position:relative; margin-bottom:8px; }
-  ul.check li::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700; }
-  .contact-box { background:#fff; border-radius:10px; padding:28px; border:1px solid #e3e8ef; }
-  footer { background:#0a2c4d; color:#cfd8e3; padding:28px 24px; font-size:.92rem; }
-  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-  footer a { color:#cfd8e3; }
-  .placeholder { background:#fff3cd; padding:0 4px; border-radius:3px; }
+  :root{
+    --ink:#0b1b2b; --ink-2:#17324d; --brand:#0f766e; --brand-2:#14b8a6; --accent:#f59e0b;
+    --text:#1e293b; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.6;background:#fff}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+  h1,h2,h3{line-height:1.15;margin:0;color:var(--ink)}
+  h2{font-size:clamp(1.8rem,3.2vw,2.5rem);margin:.4rem 0 .8rem}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:660px}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#1f1300;box-shadow:0 8px 24px -8px rgba(245,158,11,.6)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-dark{background:var(--ink);color:#fff}
+
+  /* Topbar + Nav */
+  .topbar{background:var(--ink);color:#cbd5e1;font-size:.85rem}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+  .topbar a{text-decoration:none}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+  .logo{display:flex;align-items:center;gap:.7rem;font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:1.1rem}
+  .logo small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:.04em}
+  nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+  nav a{text-decoration:none;font-weight:500;color:var(--ink-2)}
+  nav a:hover{color:var(--brand)}
+  @media(max-width:880px){nav ul{display:none}}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,rgba(20,184,166,.35),transparent 60%),linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 100%);color:#e2e8f0}
+  .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+  .hero .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:110px;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
+  .hero .eyebrow{color:var(--brand-2)}
+  .hero h1{color:#fff;font-size:clamp(2.3rem,5vw,3.8rem);letter-spacing:-.02em;margin:.6rem 0 1.1rem}
+  .hero h1 span{background:linear-gradient(90deg,var(--brand-2),#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:1.15rem;max-width:560px;color:#cbd5e1}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:28px;backdrop-filter:blur(6px)}
+  .hero-card h3{color:#fff;font-size:1.05rem;margin-bottom:14px}
+  .hero-card ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .hero-card li{display:flex;gap:12px;align-items:flex-start;color:#e2e8f0}
+  .hero-card li b{color:#fff}
+  .tick{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(20,184,166,.2);color:var(--brand-2);display:grid;place-items:center;font-size:.8rem;font-weight:800}
+  @media(max-width:880px){.hero .wrap{grid-template-columns:1fr;padding-top:64px;padding-bottom:72px}}
+
+  /* Trust bar */
+  .trust{margin-top:-44px;position:relative;z-index:2}
+  .trust .grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 20px 50px -24px rgba(15,23,42,.25)}
+  .trust .item{padding:22px 24px;display:flex;gap:14px;align-items:center;border-right:1px solid var(--line)}
+  .trust .item:last-child{border-right:0}
+  .trust .ic{width:44px;height:44px;border-radius:12px;background:#ecfdf5;color:var(--brand);display:grid;place-items:center;font-size:1.3rem;flex:none}
+  .trust b{display:block;color:var(--ink)}
+  .trust span{font-size:.88rem;color:var(--muted)}
+  @media(max-width:880px){.trust .grid{grid-template-columns:1fr 1fr}.trust .item:nth-child(2){border-right:0}.trust .item{border-bottom:1px solid var(--line)}}
+  @media(max-width:520px){.trust .grid{grid-template-columns:1fr}.trust .item{border-right:0}}
+
+  section{padding:96px 0}
+  section.soft{background:var(--bg)}
+
+  /* Entry tiles */
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s;display:flex;flex-direction:column;gap:10px}
+  .tile:hover{border-color:var(--brand-2);box-shadow:0 18px 40px -22px rgba(15,118,110,.45);transform:translateY(-2px)}
+  .tile .emoji{font-size:1.8rem}
+  .tile h3{font-size:1.15rem}
+  .tile p{margin:0;color:var(--muted)}
+  .tile .more{margin-top:auto;color:var(--brand);font-weight:600}
+  @media(max-width:880px){.tiles{grid-template-columns:1fr}}
+
+  /* Courses */
+  .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;font-size:.9rem;font-weight:500;color:var(--ink-2);cursor:pointer}
+  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+  .course{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .2s,transform .2s}
+  .course:hover{box-shadow:0 22px 44px -26px rgba(15,23,42,.35);transform:translateY(-2px)}
+  .badge{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;background:#ecfdf5;color:var(--brand)}
+  .badge.hybrid{background:#eff6ff;color:#1d4ed8}
+  .badge.praesenz{background:#fff7ed;color:#c2410c}
+  .course h3{font-size:1.2rem}
+  .course p{margin:0;color:var(--muted)}
+  .meta{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px;font-size:.92rem;color:var(--ink-2)}
+  .meta li::before{content:"•";color:var(--brand-2);font-weight:800;margin-right:8px}
+  .price{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px;border-top:1px dashed var(--line)}
+  .price b{font-size:1.35rem;color:var(--ink)}
+  .price small{color:var(--muted)}
+  .price a{font-weight:600;color:var(--brand);text-decoration:none}
+  .ph{background:#fef3c7;border-radius:4px;padding:0 4px}
+  @media(max-width:980px){.courses{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.courses{grid-template-columns:1fr}}
+
+  /* Services */
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:36px}
+  .service{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .service .ic{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-size:1.4rem}
+  .service h3{font-size:1.1rem;margin-bottom:6px}
+  .service p{margin:0;color:var(--muted)}
+  @media(max-width:760px){.services{grid-template-columns:1fr}}
+
+  /* About */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .portrait{aspect-ratio:4/5;border-radius:24px;background:linear-gradient(160deg,#ccfbf1,#e0f2fe);display:grid;place-items:center;color:var(--brand);font-weight:600;border:1px solid var(--line)}
+  .checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+  .checks li{display:flex;gap:12px}
+  @media(max-width:880px){.about{grid-template-columns:1fr}}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px;counter-reset:s}
+  .step{padding:24px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-weight:800;font-size:1.6rem;color:var(--brand-2)}
+  .step h3{font-size:1.05rem;margin:8px 0 6px}
+  .step p{margin:0;color:var(--muted);font-size:.95rem}
+  @media(max-width:880px){.steps{grid-template-columns:1fr 1fr}}
+
+  /* Contact */
+  .contact{background:linear-gradient(160deg,var(--ink),var(--ink-2));color:#cbd5e1;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .contact h2{color:#fff}
+  .contact .lead{color:#cbd5e1}
+  .contact .info{display:grid;gap:14px;margin-top:24px}
+  .contact .info a{color:#fff;text-decoration:none;font-weight:600}
+  form{display:grid;gap:12px}
+  input,textarea,select{width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:inherit}
+  input::placeholder,textarea::placeholder{color:#94a3b8}
+  textarea{min-height:120px;resize:vertical}
+  form small{color:#94a3b8}
+  @media(max-width:880px){.contact{grid-template-columns:1fr;padding:32px}}
+
+  footer{background:var(--ink);color:#94a3b8;padding:48px 0 32px;margin-top:96px;font-size:.92rem}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+  footer h4{color:#fff;margin:0 0 12px;font-size:.95rem}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  footer a{text-decoration:none}
+  footer a:hover{color:#fff}
+  footer .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:32px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(max-width:760px){footer .cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<header>
-  <nav>
-    <div class="logo">Omari <span>·</span> Sicherheitsingenieur</div>
-    <ul>
+<div class="topbar">
+  <div class="wrap">
+    <div>📞 <a href="tel:"><span class="ph">[Telefon]</span></a> &nbsp;·&nbsp; ✉️ <a href="mailto:info@sicherheitsingenieur-omari.de">info@sicherheitsingenieur-omari.de</a></div>
+    <div>📍 <span class="ph">[Standort]</span> · bundesweit online</div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <div class="logo-mark">⛑</div>
+      <div>Sicherheitsingenieur Omari<small>INGENIEURBÜRO &amp; AKADEMIE</small></div>
+    </a>
+    <nav><ul>
+      <li><a href="#kurse">Schulungen</a></li>
       <li><a href="#leistungen">Leistungen</a></li>
-      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#ueber">Über mich</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
-    </ul>
-  </nav>
-  <div class="hero">
-    <h1>Arbeitssicherheit, die im Alltag funktioniert.</h1>
-    <p>Als Sicherheitsingenieur und Fachkraft für Arbeitssicherheit unterstütze ich Unternehmen dabei, gesetzliche Pflichten zu erfüllen, Risiken zu senken und Mitarbeitende wirksam zu schützen.</p>
-    <a class="btn" href="#kontakt">Unverbindlich anfragen</a>
+    </ul></nav>
+    <a class="btn btn-dark" href="#kontakt">Beratung anfragen</a>
   </div>
 </header>
 
-<section id="leistungen">
+<section class="hero" style="padding:0">
   <div class="wrap">
-    <h2>Leistungen</h2>
-    <p class="lead">Praxisnahe sicherheitstechnische Betreuung nach Arbeitsschutzgesetz, ASiG und DGUV Vorschrift 2, abgestimmt auf Ihre Betriebsgröße und Branche.</p>
-    <div class="grid">
-      <div class="card"><div class="icon">🛡️</div><h3>Sicherheitstechnische Betreuung</h3><p>Regelbetreuung und betriebsspezifische Betreuung als externe Fachkraft für Arbeitssicherheit.</p></div>
-      <div class="card"><div class="icon">📋</div><h3>Gefährdungsbeurteilungen</h3><p>Erstellung und Aktualisierung, inklusive psychischer Belastungen, mit klaren Maßnahmenplänen.</p></div>
-      <div class="card"><div class="icon">👷</div><h3>Unterweisungen &amp; Schulungen</h3><p>Verständliche Unterweisungen für Mitarbeitende und Führungskräfte, vor Ort oder online.</p></div>
-      <div class="card"><div class="icon">🔍</div><h3>Begehungen &amp; Audits</h3><p>Arbeitsplatzbegehungen, Prüfung von Arbeitsmitteln und Unterstützung bei Audits.</p></div>
-      <div class="card"><div class="icon">🧪</div><h3>Gefahrstoffmanagement</h3><p>Gefahrstoffverzeichnis, Betriebsanweisungen und Schutzmaßnahmen nach GefStoffV.</p></div>
-      <div class="card"><div class="icon">🤝</div><h3>ASA-Sitzungen</h3><p>Vorbereitung und Begleitung Ihrer Arbeitsschutzausschuss-Sitzungen.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="ueber-mich" class="alt">
-  <div class="wrap two">
     <div>
-      <h2>Über mich</h2>
-      <p>Mein Name ist <span class="placeholder">[Vorname]</span> Omari. Als Sicherheitsingenieur verbinde ich technisches Fachwissen mit einem pragmatischen Blick auf die Abläufe in Ihrem Betrieb.</p>
-      <p>Mein Ziel ist ein Arbeitsschutz, der nicht nur auf dem Papier steht, sondern von Ihren Mitarbeitenden gelebt wird.</p>
+      <div class="eyebrow">Ingenieurbüro &amp; Akademie</div>
+      <h1>Arbeitssicherheit, <span>die wirkt.</span><br>Schulungen, die bleiben.</h1>
+      <p>Sicherheitstechnische Beratung für Unternehmen und anerkannte Aus- und Weiterbildungen, online und in Präsenz. Persönlich, verständlich und rechtssicher.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#kurse">Schulungen ansehen →</a>
+        <a class="btn btn-ghost" href="#kontakt">Beratung anfragen</a>
+      </div>
     </div>
-    <div>
-      <ul class="check">
-        <li>Fachkraft für Arbeitssicherheit (Sifa)</li>
-        <li><span class="placeholder">[Abschluss, z. B. Dipl.-Ing. / M.Sc.]</span></li>
-        <li><span class="placeholder">[Jahre Berufserfahrung / Branchen]</span></li>
-        <li>Persönliche Betreuung, feste Ansprechperson</li>
+    <div class="hero-card">
+      <h3>Warum mit mir arbeiten?</h3>
+      <ul>
+        <li><span class="tick">✓</span><div><b>Ein fester Ansprechpartner</b><br>vom ersten Gespräch bis zum Zertifikat</div></li>
+        <li><span class="tick">✓</span><div><b>Praxis statt Folienschlacht</b><br>Beispiele aus echten Betrieben und Baustellen</div></li>
+        <li><span class="tick">✓</span><div><b>Flexibel lernen</b><br>online, live oder als Inhouse-Schulung</div></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="kontakt">
-  <div class="wrap two">
-    <div>
-      <h2>Kontakt</h2>
-      <p class="lead">Erzählen Sie mir kurz von Ihrem Betrieb. Ich melde mich in der Regel innerhalb von 24 Stunden.</p>
+<div class="trust">
+  <div class="wrap">
+    <div class="grid">
+      <div class="item"><div class="ic">🎓</div><div><b>Anerkannte Nachweise</b><span class="ph">[z. B. DGUV, ZFU]</span></div></div>
+      <div class="item"><div class="ic">💻</div><div><b>Online &amp; Präsenz</b><span>bundesweit verfügbar</span></div></div>
+      <div class="item"><div class="ic">⭐</div><div><b>Bewertungen</b><span class="ph">[z. B. 5,0 bei Google]</span></div></div>
+      <div class="item"><div class="ic">📍</div><div><b>Standort</b><span class="ph">[Stadt]</span></div></div>
     </div>
-    <div class="contact-box">
-      <p><strong>E-Mail:</strong> <a href="mailto:info@sicherheitsingenieur-omari.de">info@sicherheitsingenieur-omari.de</a></p>
-      <p><strong>Telefon:</strong> <span class="placeholder">[Telefonnummer]</span></p>
-      <p><strong>Einsatzgebiet:</strong> <span class="placeholder">[Stadt / Region]</span></p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Direkt zum Ziel</div>
+    <h2>Wie kann ich Sie unterstützen?</h2>
+    <div class="tiles">
+      <a class="tile" href="#kurse"><div class="emoji">🎓</div><h3>Passende Schulung finden</h3><p>Ausbildung, Fortbildung oder Unterweisung, online, vor Ort oder inhouse.</p><span class="more">Zum Kursangebot →</span></a>
+      <a class="tile" href="#leistungen"><div class="emoji">🛡️</div><h3>Fachberatung erhalten</h3><p>Betreuung als Fachkraft für Arbeitssicherheit, Gefährdungsbeurteilungen und mehr.</p><span class="more">Leistungen ansehen →</span></a>
+      <a class="tile" href="#kontakt"><div class="emoji">💬</div><h3>Unverbindlich sprechen</h3><p>Schildern Sie kurz Ihr Anliegen, ich melde mich innerhalb von 24 Stunden.</p><span class="more">Kontakt aufnehmen →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="kurse" class="soft">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">Akademie</div>
+        <h2>Schulungen &amp; Ausbildungen</h2>
+        <p class="lead">Kursart, Umfang, Nachweis und Preis auf einen Blick.</p>
+      </div>
+    </div>
+    <div class="filters">
+      <button class="chip active" data-f="alle">Alle</button>
+      <button class="chip" data-f="online">Online</button>
+      <button class="chip" data-f="hybrid">Hybrid</button>
+      <button class="chip" data-f="praesenz">Präsenz</button>
+    </div>
+    <div class="courses" id="courses">
+      <!-- KURSE: werden mit den Angaben von Mehdi gefüllt -->
+      <article class="course" data-t="online">
+        <span class="badge">Online</span>
+        <h3><span class="ph">[Kursname 1]</span></h3>
+        <p><span class="ph">[Kurzbeschreibung in einem Satz]</span></p>
+        <ul class="meta"><li><span class="ph">[Umfang]</span></li><li><span class="ph">[Nachweis / Zertifikat]</span></li></ul>
+        <div class="price"><div><b><span class="ph">[Preis]</span></b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="hybrid">
+        <span class="badge hybrid">Hybrid</span>
+        <h3><span class="ph">[Kursname 2]</span></h3>
+        <p><span class="ph">[Kurzbeschreibung in einem Satz]</span></p>
+        <ul class="meta"><li><span class="ph">[Umfang]</span></li><li><span class="ph">[Nachweis / Zertifikat]</span></li></ul>
+        <div class="price"><div><b><span class="ph">[Preis]</span></b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+      <article class="course" data-t="praesenz">
+        <span class="badge praesenz">Präsenz</span>
+        <h3><span class="ph">[Kursname 3]</span></h3>
+        <p><span class="ph">[Kurzbeschreibung in einem Satz]</span></p>
+        <ul class="meta"><li><span class="ph">[Umfang]</span></li><li><span class="ph">[Nachweis / Zertifikat]</span></li></ul>
+        <div class="price"><div><b><span class="ph">[Preis]</span></b> <small>zzgl. MwSt.</small></div><a href="#kontakt">Anfragen →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="eyebrow">Ingenieurleistungen</div>
+    <h2>Sicherheitstechnische Beratung</h2>
+    <p class="lead">Rechtskonform nach ArbSchG, ASiG und DGUV Vorschrift 2, abgestimmt auf Ihre Betriebsgröße und Branche.</p>
+    <div class="services">
+      <div class="service"><div class="ic">🛡️</div><div><h3>Betreuung als Fachkraft für Arbeitssicherheit</h3><p>Regelbetreuung und betriebsspezifische Betreuung als externe Sifa.</p></div></div>
+      <div class="service"><div class="ic">📋</div><div><h3>Gefährdungsbeurteilungen</h3><p>Erstellung und Aktualisierung inklusive psychischer Belastung, mit klarem Maßnahmenplan.</p></div></div>
+      <div class="service"><div class="ic">🔍</div><div><h3>Begehungen &amp; Audits</h3><p>Arbeitsplatzbegehungen, Prüforganisation und Vorbereitung auf Audits.</p></div></div>
+      <div class="service"><div class="ic">🧪</div><div><h3>Gefahrstoffmanagement</h3><p>Gefahrstoffverzeichnis, Betriebsanweisungen und Schutzmaßnahmen nach GefStoffV.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="eyebrow">So läuft es ab</div>
+    <h2>In vier Schritten zu mehr Sicherheit</h2>
+    <div class="steps">
+      <div class="step"><h3>Anfrage</h3><p>Sie schildern kurz Ihr Anliegen per Formular oder Telefon.</p></div>
+      <div class="step"><h3>Erstgespräch</h3><p>Wir klären Bedarf, Umfang und Termine, kostenlos und unverbindlich.</p></div>
+      <div class="step"><h3>Umsetzung</h3><p>Beratung vor Ort oder Schulung online, in Präsenz oder inhouse.</p></div>
+      <div class="step"><h3>Nachweis</h3><p>Dokumentation und Zertifikat, sauber und prüfsicher.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ueber">
+  <div class="wrap about">
+    <div class="portrait">[Foto von dir]</div>
+    <div>
+      <div class="eyebrow">Persönlich begleitet</div>
+      <h2><span class="ph">[Vorname]</span> Omari</h2>
+      <p class="lead">Als Sicherheitsingenieur verbinde ich technisches Fachwissen mit Rechtsverständnis und echter Betriebspraxis. Ihr Vorteil: ein erreichbarer Ansprechpartner statt einer anonymen Plattform.</p>
+      <ul class="checks">
+        <li><span class="tick">✓</span><span class="ph">[Abschluss, z. B. M.Sc. Sicherheitstechnik]</span></li>
+        <li><span class="tick">✓</span>Fachkraft für Arbeitssicherheit</li>
+        <li><span class="tick">✓</span><span class="ph">[Weitere Qualifikation, z. B. SiGeKo, Brandschutzbeauftragter]</span></li>
+        <li><span class="tick">✓</span><span class="ph">[Jahre Erfahrung / Branchen]</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <div class="eyebrow" style="color:var(--brand-2)">Unverbindlich anfragen</div>
+        <h2>Wie kann ich helfen?</h2>
+        <p class="lead">Schildern Sie kurz Ihr Anliegen. Ich melde mich in der Regel innerhalb von 24 Stunden.</p>
+        <div class="info">
+          <div>✉️ <a href="mailto:info@sicherheitsingenieur-omari.de">info@sicherheitsingenieur-omari.de</a></div>
+          <div>📞 <span class="ph" style="color:#1e293b">[Telefon]</span></div>
+          <div>📍 <span class="ph" style="color:#1e293b">[Adresse]</span></div>
+        </div>
+      </div>
+      <form id="cform">
+        <input name="name" placeholder="Ihr Name" required>
+        <input name="firma" placeholder="Firma (optional)">
+        <input name="email" type="email" placeholder="E-Mail" required>
+        <select name="thema"><option>Schulung</option><option>Beratung</option><option>Sonstiges</option></select>
+        <textarea name="nachricht" placeholder="Ihre Nachricht" required></textarea>
+        <button class="btn btn-primary" type="submit" style="justify-content:center;border:0;cursor:pointer">Anfrage per E-Mail senden</button>
+        <small>Öffnet Ihr E-Mail-Programm. Es werden keine Daten auf dieser Webseite gespeichert. <a href="datenschutz.html" style="color:#cbd5e1">Datenschutz</a></small>
+      </form>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Omari · Sicherheitsingenieur</div>
-    <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div>
+    <div class="cols">
+      <div><h4>Sicherheitsingenieur Omari</h4><p>Ingenieurbüro &amp; Akademie für Arbeitssicherheit.</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="#kurse">Schulungen</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© 2026 Sicherheitsingenieur Omari</span><span>sicherheitsingenieur-omari.de</span></div>
   </div>
 </footer>
 
+<script>
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});
+      c.classList.add('active');
+      var f=c.getAttribute('data-f');
+      document.querySelectorAll('.course').forEach(function(k){
+        k.style.display=(f==='alle'||k.getAttribute('data-t')===f)?'':'none';
+      });
+    });
+  });
+  document.getElementById('cform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(e.target);
+    var body='Name: '+d.get('name')+'\nFirma: '+d.get('firma')+'\nE-Mail: '+d.get('email')+'\n\n'+d.get('nachricht');
+    location.href='mailto:info@sicherheitsingenieur-omari.de?subject='+encodeURIComponent('Anfrage: '+d.get('thema'))+'&body='+encodeURIComponent(body);
+  });
+</script>
 </body>
 </html>
