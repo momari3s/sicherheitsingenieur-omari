@@ -234,7 +234,7 @@ section[id]{scroll-margin-top:60px}
 .nav-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:44px;height:44px;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--ink)}
 @media(max-width:1180px){
   .nav-toggle{display:block;order:3}
-  header.nav .wrap>.btn-dark{margin-left:auto}
+  header.nav .wrap>.btn-dark{margin-inline-start:auto}
   header.nav nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px 20px;max-height:calc(100vh - 72px);overflow:auto;box-shadow:0 30px 40px -30px rgba(13,27,46,.4)}
   header.nav.open nav{display:block}
   header.nav nav>ul{display:flex;flex-direction:column;gap:0;align-items:stretch}
@@ -243,7 +243,7 @@ section[id]{scroll-margin-top:60px}
   header.nav nav .sub{display:flex;position:static;border:0;box-shadow:none;padding:0 0 10px 10px;min-width:0}
   nav .has-sub>a::after{display:none}
 }
-@media(max-width:640px){header.nav .wrap>.btn-dark{display:none}.nav-toggle{margin-left:auto}.logo{font-size:.95rem}.logo small{display:none}}
+@media(max-width:640px){header.nav .wrap>.btn-dark{display:none}.nav-toggle{margin-inline-start:auto}.logo{font-size:.95rem}.logo small{display:none}}
 
 /* Rechner */
 .rgrid{grid-template-columns:repeat(3,1fr)}
@@ -289,3 +289,37 @@ header.nav nav>ul>li>a{white-space:nowrap;font-size:.96rem}
 header.nav .logo{white-space:nowrap}
 header.nav .wrap>.btn-dark{white-space:nowrap;padding:.75rem 1.15rem;font-size:.95rem}
 .calc{scroll-margin-top:104px}
+
+/* Sprachumschalter und Rechts-nach-links (Arabisch) */
+.topbar-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lang{display:inline-flex;gap:5px}
+.lang a{padding:1px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.28);font-size:.78rem;font-weight:600;color:#e2e8f0}
+.lang a:hover{border-color:var(--accent);color:#fff}
+.lang a[aria-current]{background:var(--accent);border-color:var(--accent);color:#1f1300}
+[dir=rtl] body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic","Geeza Pro",system-ui,sans-serif}
+[dir=rtl] .eyebrow,[dir=rtl] .badge,[dir=rtl] .logo small{letter-spacing:0}
+[dir=rtl] .hero h1{letter-spacing:0;line-height:1.3}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{line-height:1.4}
+[dir=rtl] .hero-shade{background:linear-gradient(270deg,rgba(6,14,32,.9) 0%,rgba(6,14,32,.65) 42%,rgba(6,14,32,.15) 75%,rgba(6,14,32,0) 100%),linear-gradient(0deg,rgba(6,14,32,.35),transparent 30%)}
+[dir=rtl] .scene-canvas{transform:scaleX(-1)}
+[dir=rtl] .meta li::before{margin-right:0;margin-left:8px}
+[dir=rtl] .faq-item summary{padding:18px 0 18px 32px}
+[dir=rtl] .faq-item summary::after{right:auto;left:0}
+[dir=rtl] header.nav nav .sub{left:auto;right:-18px}
+[dir=rtl] nav .has-sub>a::after{margin-left:0;margin-right:.45rem}
+[dir=rtl] .rcard .badge{right:auto;left:24px}
+[dir=rtl] .res-list li{padding-left:0;padding-right:18px}
+[dir=rtl] .res-list li::before{left:auto;right:0}
+[dir=rtl] .rows th{text-align:right;padding:0 0 8px 6px}
+[dir=rtl] .rows td{padding:0 0 8px 6px}
+[dir=rtl] .pn{padding:22px 22px 22px 56px}
+[dir=rtl] .pn-close{right:auto;left:14px}
+[dir=rtl] .trust .item{border-right:0;border-left:1px solid var(--line)}
+[dir=rtl] .trust .item:last-child{border-left:0}
+[dir=rtl] .calc input[type=number],[dir=rtl] .calc input[type=time],[dir=rtl] input[type=email]{direction:ltr;text-align:right}
+[dir=rtl] .res-big{text-align:right}
+@media(max-width:1180px){[dir=rtl] header.nav nav .sub{padding:0 10px 10px 0}}
+@media(max-width:880px){[dir=rtl] .hero-shade{background:rgba(6,14,32,.7)}}
+@media(max-width:760px){[dir=rtl] .pn{padding:22px}}
+header.nav .wrap{gap:16px}
+header.nav nav>ul{gap:18px}

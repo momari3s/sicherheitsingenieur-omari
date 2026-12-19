@@ -6,13 +6,19 @@
 <title>13 Fachrechner für Arbeitsschutz und Technik | Sicherheitsingenieur Omari</title>
 <meta name="description" content="Kostenlose Online-Rechner für Arbeitsschutz: DGUV Vorschrift 2, Erste Hilfe, Feuerlöscher, Brandschutzhelfer, Lärm, Vibration, Hitze, Taupunkt, ADR und Ladungssicherung.">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
+<!--hreflang-->
+<link rel="alternate" hreflang="de" href="https://sicherheitsingenieur-omari.de/rechner.html">
+<link rel="alternate" hreflang="en" href="https://sicherheitsingenieur-omari.de/en/rechner.html">
+<link rel="alternate" hreflang="fr" href="https://sicherheitsingenieur-omari.de/fr/rechner.html">
+<link rel="alternate" hreflang="x-default" href="https://sicherheitsingenieur-omari.de/rechner.html">
+<!--/hreflang-->
 </head>
 <body>
 <div class="topbar">
   <div class="wrap">
     <div>📞 <a href="tel:+491734797683">+49 173 4797683</a> &nbsp;·&nbsp; ✉️ <a href="mailto:info@sicherheitsingenieur-omari.de">info@sicherheitsingenieur-omari.de</a></div>
-    <div>📍 Köln · bundesweit vor Ort und online</div>
+    <div class="topbar-r"><span>📍 Köln · bundesweit vor Ort und online</span><!--lang--><nav class="lang" aria-label="Sprache / Language"><a href="rechner.html" lang="de" hreflang="de" aria-current="true">DE</a><a href="en/rechner.html" lang="en" hreflang="en">EN</a><a href="fr/rechner.html" lang="fr" hreflang="fr">FR</a></nav><!--/lang--></div>
   </div>
 </div>
 
@@ -275,7 +281,8 @@ try{if(!sessionStorage.getItem(k))show()}catch(e){show()}
 document.getElementById('pn-ok').addEventListener('click',hide);document.getElementById('pn-x').addEventListener('click',hide);
 var l=document.getElementById('pn-open');if(l)l.addEventListener('click',function(e){e.preventDefault();show()});})();
 </script>
-<script src="rechner.js?v=1" defer></script>
+<script src="rechner.strings.js?v=1" defer></script>
+<script src="rechner.js?v=2" defer></script>
 <script>
 (function(){var h=document.querySelector('header.nav'),b=document.querySelector('.nav-toggle');if(!h||!b)return;
 function zu(){h.classList.remove('open');b.setAttribute('aria-expanded','false')}

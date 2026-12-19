@@ -1,8 +1,14 @@
 /* Fachrechner Sicherheitsingenieur Omari.
-   Alle Berechnungen laufen ausschließlich im Browser. Es werden keine Eingaben übertragen oder gespeichert. */
+   Alle Berechnungen laufen ausschließlich im Browser. Es werden keine Eingaben übertragen oder gespeichert.
+   Die Texte kommen aus rechner.strings.js (window.RECHNER_S), je Sprache eine Datei. */
 (function () {
   'use strict';
+  var S = window.RECHNER_S || {}, LOC = S.locale || 'de-DE';
 
+  function t(k, v) {
+    var s = S[k]; if (s == null) return k;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, n) { return v[n] != null ? v[n] : m; }) : s;
+  }
   function num(id) {
     var e = document.getElementById(id);
     if (!e) return NaN;
@@ -11,14 +17,13 @@
   }
   function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
   function chk(id) { var e = document.getElementById(id); return !!(e && e.checked); }
-  function f(x, d) { return x.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function f(x, d) { return x.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }); }
   function ok(x) { return typeof x === 'number' && isFinite(x); }
 
-  /* Ergebnis ausgeben: big = Hauptwert, label = Bezeichnung, st = ok|warn|bad|info, stText, items = Liste */
   function out(id, big, label, st, stText, items) {
     var o = document.getElementById('o-' + id);
     if (!o) return;
-    var h = '<div class="res-top"><div><div class="res-big">' + big + '</div><div class="res-label">' + label + '</div></div>';
+    var h = '<div class="res-top"><div><div class="res-big" dir="ltr">' + big + '</div><div class="res-label">' + label + '</div></div>';
     if (stText) h += '<span class="pill ' + st + '">' + stText + '</span>';
     h += '</div>';
     if (items && items.length) h += '<ul class="res-list"><li>' + items.join('</li><li>') + '</li></ul>';
@@ -26,7 +31,7 @@
   }
   function leer(id, text) {
     var o = document.getElementById('o-' + id);
-    if (o) o.innerHTML = '<p class="res-empty">' + (text || 'Bitte Werte eingeben. Das Ergebnis erscheint sofort.') + '</p>';
+    if (o) o.innerHTML = '<p class="res-empty">' + (text || t('empty')) + '</p>';
   }
   function rows(prefix, cols) {
     var r = [], i, j, row, any;
@@ -48,16 +53,10 @@
     if (n <= 0) return leer('v2');
     var fak = { I: 2.5, II: 1.5, III: 0.5 }[g];
     var h = n * fak, min = Math.max(0.2 * h, 0.2 * n), frei = Math.max(0, h - 2 * min);
-    var items = [
-      'Anrechenbare Beschäftigte: <b>' + f(n, 2) + '</b> (Teilzeit bis 20 Std. zu 0,5 und bis 30 Std. zu 0,75)',
-      'Betreuungsgruppe ' + g + ': ' + f(fak, 1) + ' Std. pro Jahr je Beschäftigtem',
-      'Mindestanteil Betriebsärztin/Betriebsarzt: <b>' + f(min, 1) + ' Std.</b> pro Jahr',
-      'Mindestanteil Fachkraft für Arbeitssicherheit: <b>' + f(min, 1) + ' Std.</b> pro Jahr',
-      'Frei aufteilbar zwischen beiden: ' + f(frei, 1) + ' Std. pro Jahr',
-      'Hinzu kommt die betriebsspezifische Betreuung. Ihr Umfang wird im Betrieb ermittelt und ist hier nicht enthalten.'
-    ];
-    if (n <= 20) items.push('Bei bis zu 20 Beschäftigten kommen je nach Unfallversicherungsträger auch die Betreuungsmodelle für Kleinbetriebe in Frage.');
-    out('v2', f(h, 1) + ' Std.', 'Grundbetreuung pro Jahr (Betriebsarzt und Fachkraft für Arbeitssicherheit zusammen)', 'info', 'Regelbetreuung', items);
+    var items = [t('v2_i1', { n: f(n, 2) }), t('v2_i2', { g: g, fak: f(fak, 1) }), t('v2_i3', { min: f(min, 1) }),
+      t('v2_i4', { min: f(min, 1) }), t('v2_i5', { frei: f(frei, 1) }), t('v2_i6')];
+    if (n <= 20) items.push(t('v2_i7'));
+    out('v2', t('v2_big', { h: f(h, 1) }), t('v2_label'), 'info', t('v2_pill'), items);
   };
 
   /* 2. Erste Hilfe */
@@ -71,47 +70,44 @@
     if (art === 'verwaltung') { s1 = 50; s2 = 300; step = 300; }
     else if (art === 'herstellung') { s1 = 20; s2 = 100; step = 100; }
     else { s1 = 10; s2 = 50; step = 50; }
-    if (n <= s1) kasten = '1 kleiner Verbandkasten (DIN 13157)';
-    else if (n <= s2) kasten = '1 großer Verbandkasten (DIN 13169)';
-    else kasten = (1 + Math.ceil((n - s2) / step)) + ' große Verbandkästen (DIN 13169)';
+    if (n <= s1) kasten = t('eh_kit_small');
+    else if (n <= s2) kasten = t('eh_kit_large', { n: 1 });
+    else kasten = t('eh_kit_large', { n: 1 + Math.ceil((n - s2) / step) });
     var raum, san;
     if (art === 'baustelle') { raum = n > 50; san = n > 100; }
     else { raum = n > 1000 || (n > 100 && gef); san = n > 1500 || (n > 250 && gef); }
     var items = [
-      eh === 0 ? 'Bei nur einer anwesenden Person ist kein Ersthelfer vorgeschrieben. Die Erste Hilfe muss trotzdem organisiert sein.'
-        : (n <= 20 ? 'Bei 2 bis 20 anwesenden Versicherten: 1 Ersthelfer' : 'Mehr als 20 anwesende Versicherte: ' + (q * 100) + ' % davon, aufgerundet'),
-      'Verbandmaterial: <b>' + kasten + '</b>. Zwei kleine Verbandkästen ersetzen einen großen.',
-      'Erste-Hilfe-Raum: <b>' + (raum ? 'erforderlich' : 'nach diesen Angaben nicht vorgeschrieben') + '</b>',
-      'Betriebssanitäter: <b>' + (san ? 'erforderlich' : 'nach diesen Angaben nicht vorgeschrieben') + '</b>',
-      'Planen Sie Urlaub, Krankheit, Schichten und Außendienst ein. Die Mindestzahl muss zu jeder Zeit anwesend sein.'
-    ];
-    out('eh', eh + ' Ersthelfer', 'Mindestzahl gleichzeitig anwesender Ersthelferinnen und Ersthelfer', 'info', 'DGUV Vorschrift 1', items);
+      eh === 0 ? t('eh_one') : (n <= 20 ? t('eh_upto20') : t('eh_pct', { q: q * 100 })),
+      t('eh_kit', { k: kasten }),
+      t('eh_room', { v: raum ? t('required') : t('not_required') }),
+      t('eh_san', { v: san ? t('required') : t('not_required') }),
+      t('eh_plan')];
+    out('eh', String(eh), t('eh_label'), 'info', t('eh_pill'), items);
   };
 
   /* 3. Arbeitszeit, Pausen, Ruhezeit */
   function zeit(id) { var m = /^(\d{1,2}):(\d{2})$/.exec(val(id)); return m ? (+m[1]) * 60 + (+m[2]) : NaN; }
-  function hm(min) { var h = Math.floor(min / 60), m = Math.round(min - h * 60); return h + ' Std. ' + (m < 10 ? '0' : '') + m + ' Min.'; }
+  function hm(min) { var h = Math.floor(min / 60), m = Math.round(min - h * 60); return t('hm', { h: h, m: (m < 10 ? '0' : '') + m }); }
   C.az = function () {
     var a = zeit('az-beginn'), e = zeit('az-ende'), p = num('az-pause'), nx = zeit('az-next');
     if (!ok(a) || !ok(e)) return leer('az');
     p = ok(p) && p > 0 ? p : 0;
     var brutto = e - a; if (brutto <= 0) brutto += 1440;
     var netto = brutto - p;
-    if (netto <= 0) return leer('az', 'Die Pause ist länger als die Anwesenheit. Bitte Eingaben prüfen.');
+    if (netto <= 0) return leer('az', t('az_err'));
     var soll = netto > 540 ? 45 : (netto > 360 ? 30 : 0);
-    var st = 'ok', txt = 'Im Rahmen des ArbZG', items = [];
-    items.push('Anwesenheit: ' + hm(brutto) + ', davon Pause: ' + p + ' Min.');
-    if (p >= soll) items.push('Ruhepause: ' + (soll ? 'mindestens ' + soll + ' Min. gefordert, eingehalten' : 'bis 6 Stunden Arbeitszeit ist keine Pause vorgeschrieben'));
-    else { items.push('Ruhepause: <b>mindestens ' + soll + ' Min. gefordert</b>, eingetragen sind ' + p + ' Min.'); st = 'bad'; txt = 'Pause zu kurz'; }
-    if (netto > 600) { items.push('<b>Mehr als 10 Stunden Arbeitszeit</b> sind nach § 3 ArbZG grundsätzlich nicht zulässig.'); st = 'bad'; txt = 'Höchstarbeitszeit überschritten'; }
-    else if (netto > 480) { items.push('Mehr als 8 Stunden sind nur zulässig, wenn im Schnitt von 6 Monaten oder 24 Wochen 8 Stunden werktäglich nicht überschritten werden.'); if (st === 'ok') { st = 'warn'; txt = 'Ausgleich erforderlich'; } }
+    var st = 'ok', txt = t('az_ok'), items = [t('az_pres', { b: hm(brutto), p: p })];
+    if (p >= soll) items.push(soll ? t('az_p_ok', { s: soll }) : t('az_p_none'));
+    else { items.push(t('az_p_bad', { s: soll, p: p })); st = 'bad'; txt = t('az_pill_pause'); }
+    if (netto > 600) { items.push(t('az_over10')); st = 'bad'; txt = t('az_pill_max'); }
+    else if (netto > 480) { items.push(t('az_over8')); if (st === 'ok') { st = 'warn'; txt = t('az_pill_comp'); } }
     if (ok(nx)) {
       var ruhe = ((nx - e) % 1440 + 1440) % 1440; if (ruhe === 0) ruhe = 1440;
-      if (ruhe >= 660) items.push('Ruhezeit bis zum nächsten Arbeitsbeginn: ' + hm(ruhe) + ', mindestens 11 Stunden eingehalten');
-      else { items.push('Ruhezeit bis zum nächsten Arbeitsbeginn: <b>' + hm(ruhe) + '</b>, gefordert sind mindestens 11 Stunden.'); st = 'bad'; if (txt === 'Im Rahmen des ArbZG' || txt === 'Ausgleich erforderlich') txt = 'Ruhezeit zu kurz'; }
+      if (ruhe >= 660) items.push(t('az_rest_ok', { r: hm(ruhe) }));
+      else { items.push(t('az_rest_bad', { r: hm(ruhe) })); if (st !== 'bad') txt = t('az_pill_rest'); st = 'bad'; }
     }
-    items.push('Pausen müssen im Voraus feststehen und mindestens 15 Min. lang sein. Länger als 6 Stunden am Stück darf niemand ohne Pause arbeiten.');
-    out('az', hm(netto), 'Arbeitszeit ohne Pausen', st, txt, items);
+    items.push(t('az_rule'));
+    out('az', hm(netto), t('az_label'), st, txt, items);
   };
 
   /* 4. Feuerlöscher und Löschmitteleinheiten */
@@ -124,14 +120,10 @@
     if (!soll) soll = 36 + 6 * Math.ceil((A - 1000) / 250);
     var n = Math.max(Math.ceil(soll / le), g);
     var rating = { 6: '21A / 113B', 9: '27A / 144B', 10: '34A', 12: '43A / 183B', 15: '55A / 233B' }[le];
-    var items = [
-      'Grundfläche ' + f(A, 0) + ' m²: <b>' + soll + ' Löschmitteleinheiten (LE)</b> als Grundausstattung',
-      'Mit ' + n + ' Feuerlöschern zu je ' + le + ' LE (Löschvermögen ' + rating + ') stehen ' + (n * le) + ' LE bereit.',
-      'In jedem Geschoss müssen mindestens 6 LE vorhanden sein.' + (g > 1 ? ' Bei ' + g + ' Geschossen also mindestens ' + g + ' Feuerlöscher.' : ''),
-      'Der Weg zum nächsten Feuerlöscher darf höchstens 20 m betragen. Dadurch können mehr Geräte nötig sein.',
-      'Die Rechnung gilt für normale Brandgefährdung. Bei erhöhter Brandgefährdung sind zusätzliche Maßnahmen nötig.'
-    ];
-    out('fl', n + ' Feuerlöscher', 'Mindestanzahl bei ' + le + ' LE je Gerät', 'info', soll + ' LE gefordert', items);
+    var items = [t('fl_i1', { a: f(A, 0), soll: soll }), t('fl_i2', { n: n, le: le, sum: n * le, r: rating }), t('fl_i3')];
+    if (g > 1) items.push(t('fl_i3g', { g: g }));
+    items.push(t('fl_i4'), t('fl_i5'));
+    out('fl', String(n), t('fl_label', { le: le }), 'info', t('fl_pill', { soll: soll }), items);
   };
 
   /* 5. Brandschutzhelfer */
@@ -140,15 +132,9 @@
     if (!ok(n) || n < 1) return leer('bsh');
     s = ok(s) && s >= 1 ? Math.floor(s) : 1; ab = ok(ab) && ab >= 0 ? ab : 0;
     var je = Math.max(1, Math.ceil(n * q / 100)), ges = Math.ceil(je * s * (1 + ab / 100));
-    var items = [
-      'Gleichzeitig anwesend sein sollten: <b>' + je + '</b> je Schicht (' + q + ' % von ' + f(n, 0) + ', aufgerundet)',
-      s > 1 ? 'Bei ' + s + ' Schichten: ' + (je * s) + ' Brandschutzhelfer ohne Reserve' : 'Ein-Schicht-Betrieb',
-      'Mit ' + f(ab, 0) + ' % Reserve für Urlaub, Krankheit und Fluktuation: <b>' + ges + '</b> auszubildende Personen',
-      q > 5 ? 'Der Wert von ' + q + ' % ist ein Orientierungswert. Die tatsächliche Zahl ergibt sich aus Ihrer Gefährdungsbeurteilung.'
-        : '5 % der Beschäftigten reichen nach ASR A2.2 bei normaler Brandgefährdung in der Regel aus.',
-      'Mehr Helfer können nötig sein bei erhöhter Brandgefährdung, vielen Besuchern, Personen mit eingeschränkter Mobilität oder weitläufigen Betrieben.'
-    ];
-    out('bsh', ges + ' Brandschutzhelfer', 'Empfohlene Zahl auszubildender Personen', 'info', je + ' je Schicht', items);
+    var items = [t('bsh_i1', { je: je, q: q, n: f(n, 0) }), t('bsh_i2', { s: s, x: je * s }), t('bsh_i3', { ab: f(ab, 0), ges: ges }),
+      q > 5 ? t('bsh_i4b', { q: q }) : t('bsh_i4a'), t('bsh_i5')];
+    out('bsh', String(ges), t('bsh_label'), 'info', t('bsh_pill', { je: je }), items);
   };
 
   /* 6. Lärmexposition */
@@ -160,15 +146,13 @@
     tage = ok(tage) && tage > 0 ? tage : 5;
     var Lw = L + 10 * Math.log10(tage / 5);
     var st, txt, m;
-    if (L >= 85) { st = 'bad'; txt = 'Oberer Auslösewert erreicht'; m = 'Ab 85 dB(A): Gehörschutz muss getragen werden, Lärmbereiche sind zu kennzeichnen, ein Lärmminderungsprogramm und die Pflichtvorsorge sind erforderlich.'; }
-    else if (L > 80) { st = 'warn'; txt = 'Unterer Auslösewert überschritten'; m = 'Über 80 dB(A): Gehörschutz bereitstellen, Beschäftigte unterweisen und arbeitsmedizinische Vorsorge anbieten.'; }
-    else { st = 'ok'; txt = 'Unter dem unteren Auslösewert'; m = 'Bis 80 dB(A) sind die Auslösewerte der LärmVibrationsArbSchV eingehalten. Lärm sollte trotzdem so weit wie möglich gemindert werden.'; }
-    var items = [m,
-      'Erfasste Expositionsdauer: ' + f(T, 2) + ' Std.' + (T > 12 ? ' Bitte Zeiten prüfen.' : ''),
-      'Wochen-Lärmexpositionspegel bei ' + f(tage, 0) + ' Arbeitstagen: <b>' + f(Lw, 1) + ' dB(A)</b>',
-      'Auslösewerte: unterer 80 dB(A), oberer 85 dB(A). Spitzenschalldruckpegel (135 und 137 dB(C)) sind gesondert zu prüfen.',
-      'Unter dem Gehörschutz dürfen 85 dB(A) am Ohr nicht überschritten werden.'];
-    out('laerm', f(L, 1) + ' dB(A)', 'Tages-Lärmexpositionspegel L<sub>EX,8h</sub>', st, txt, items);
+    if (L >= 85) { st = 'bad'; txt = t('laerm_pill_hi'); m = t('laerm_m_hi'); }
+    else if (L > 80) { st = 'warn'; txt = t('laerm_pill_mid'); m = t('laerm_m_mid'); }
+    else { st = 'ok'; txt = t('laerm_pill_ok'); m = t('laerm_m_ok'); }
+    var items = [m, t('laerm_dur', { t: f(T, 2) })];
+    if (T > 12) items.push(t('laerm_durw'));
+    items.push(t('laerm_week', { d: f(tage, 0), l: f(Lw, 1) }), t('laerm_vals'), t('laerm_hp'));
+    out('laerm', f(L, 1) + ' dB(A)', t('laerm_label'), st, txt, items);
   };
 
   /* 7. Hand-Arm-Vibration */
@@ -176,14 +160,11 @@
     var r = rows('vibha', ['a', 't']), sum = 0, i;
     for (i = 0; i < r.length; i++) if (ok(r[i].a) && ok(r[i].t) && r[i].t > 0) sum += r[i].a * r[i].a * r[i].t;
     if (sum <= 0) return leer('vibha');
-    var A = Math.sqrt(sum / 8), st, txt, m;
-    if (A > 5) { st = 'bad'; txt = 'Expositionsgrenzwert überschritten'; m = 'Über 5,0 m/s²: Die Exposition muss sofort gesenkt werden.'; }
-    else if (A > 2.5) { st = 'warn'; txt = 'Auslösewert überschritten'; m = 'Über 2,5 m/s²: Ein Vibrationsminderungsprogramm ist erforderlich, dazu Unterweisung und arbeitsmedizinische Vorsorge.'; }
-    else { st = 'ok'; txt = 'Unter dem Auslösewert'; m = 'Bis 2,5 m/s² ist der Auslösewert eingehalten.'; }
-    out('vibha', f(A, 2) + ' m/s²', 'Tages-Vibrationsexpositionswert A(8), Hand-Arm', st, txt, [m,
-      'Auslösewert: 2,5 m/s², Expositionsgrenzwert: 5,0 m/s² (§ 9 LärmVibrationsArbSchV)',
-      'Einzutragen ist der Schwingungsgesamtwert a<sub>hv</sub> je Tätigkeit, also die Summe der drei frequenzbewerteten Achsen.',
-      'Herstellerangaben weichen oft vom realen Einsatz ab. Für die Gefährdungsbeurteilung sind Messwerte oder geprüfte Datenbanken besser.']);
+    var A = Math.round(Math.sqrt(sum / 8) * 100) / 100, st, txt, m;
+    if (A > 5) { st = 'bad'; txt = t('vib_pill_limit'); m = t('vib_m_limit'); }
+    else if (A > 2.5) { st = 'warn'; txt = t('vib_pill_action'); m = t('vibha_m_action'); }
+    else { st = 'ok'; txt = t('vib_pill_ok'); m = t('vibha_m_ok'); }
+    out('vibha', f(A, 2) + ' m/s²', t('vibha_label'), st, txt, [m, t('vibha_i1'), t('vibha_i2'), t('vibha_i3')]);
   };
 
   /* 8. Ganzkörper-Vibration */
@@ -195,56 +176,55 @@
       if (ok(r[i].z)) { sz += r[i].z * r[i].z * r[i].t; any = true; }
     }
     if (!any || (sx + sy + sz) <= 0) return leer('vibgk');
-    var Ax = 1.4 * Math.sqrt(sx / 8), Ay = 1.4 * Math.sqrt(sy / 8), Az = Math.sqrt(sz / 8), A = Math.max(Ax, Ay, Az);
+    var rd = function (x) { return Math.round(x * 100) / 100; };
+    var Ax = rd(1.4 * Math.sqrt(sx / 8)), Ay = rd(1.4 * Math.sqrt(sy / 8)), Az = rd(Math.sqrt(sz / 8)), A = Math.max(Ax, Ay, Az);
     var grenz = Ax > 1.15 || Ay > 1.15 || Az > 0.8, st, txt, m;
-    if (grenz) { st = 'bad'; txt = 'Expositionsgrenzwert überschritten'; m = 'Die Exposition muss sofort gesenkt werden.'; }
-    else if (A > 0.5) { st = 'warn'; txt = 'Auslösewert überschritten'; m = 'Über 0,5 m/s²: Ein Vibrationsminderungsprogramm ist erforderlich, dazu Unterweisung und arbeitsmedizinische Vorsorge.'; }
-    else { st = 'ok'; txt = 'Unter dem Auslösewert'; m = 'Bis 0,5 m/s² ist der Auslösewert eingehalten.'; }
-    out('vibgk', f(A, 2) + ' m/s²', 'Tages-Vibrationsexpositionswert A(8), höchste Achse', st, txt, [m,
-      'A<sub>x</sub>(8) = ' + f(Ax, 2) + ' m/s², A<sub>y</sub>(8) = ' + f(Ay, 2) + ' m/s², A<sub>z</sub>(8) = ' + f(Az, 2) + ' m/s²',
-      'Die horizontalen Achsen x und y sind mit dem Faktor 1,4 berücksichtigt.',
-      'Auslösewert: 0,5 m/s². Expositionsgrenzwerte: 1,15 m/s² in x- und y-Richtung, 0,8 m/s² in z-Richtung.']);
+    if (grenz) { st = 'bad'; txt = t('vib_pill_limit'); m = t('vib_m_limit'); }
+    else if (A > 0.5) { st = 'warn'; txt = t('vib_pill_action'); m = t('vibgk_m_action'); }
+    else { st = 'ok'; txt = t('vib_pill_ok'); m = t('vibgk_m_ok'); }
+    out('vibgk', f(A, 2) + ' m/s²', t('vibgk_label'), st, txt, [m,
+      '<span dir="ltr">A<sub>x</sub>(8) = ' + f(Ax, 2) + ' m/s², A<sub>y</sub>(8) = ' + f(Ay, 2) + ' m/s², A<sub>z</sub>(8) = ' + f(Az, 2) + ' m/s²</span>',
+      t('vibgk_i1'), t('vibgk_i2')]);
   };
 
   /* 9. Hitze am Arbeitsplatz */
   C.hitze = function () {
-    var t = num('hitze-t'), rh = num('hitze-rh');
-    if (!ok(t)) return leer('hitze');
+    var T0 = num('hitze-t'), rh = num('hitze-rh');
+    if (!ok(T0)) return leer('hitze');
     var st, txt, m;
-    if (t > 35) { st = 'bad'; txt = 'Über 35 °C'; m = 'Ohne Maßnahmen wie bei Hitzearbeit (z. B. Luftduschen, Wasserschleier, Entwärmungsphasen, Hitzeschutzkleidung) ist der Raum für die Dauer der Überschreitung nicht als Arbeitsraum geeignet.'; }
-    else if (t > 30) { st = 'bad'; txt = 'Über 30 °C'; m = 'Der Arbeitgeber <b>muss</b> wirksame Maßnahmen ergreifen. Technische und organisatorische Maßnahmen haben Vorrang vor persönlichen.'; }
-    else if (t > 26) { st = 'warn'; txt = 'Über 26 °C'; m = 'Der Arbeitgeber <b>soll</b> zusätzliche Maßnahmen ergreifen, z. B. Sonnenschutz, Nachtlüftung, Gleitzeit, Getränke und gelockerte Kleiderregeln.'; }
-    else { st = 'ok'; txt = 'Bis 26 °C'; m = 'Die Lufttemperatur liegt im Bereich, den die ASR A3.5 für Arbeitsräume vorsieht.'; }
+    if (T0 > 35) { st = 'bad'; txt = t('hitze_pill35'); m = t('hitze_m35'); }
+    else if (T0 > 30) { st = 'bad'; txt = t('hitze_pill30'); m = t('hitze_m30'); }
+    else if (T0 > 26) { st = 'warn'; txt = t('hitze_pill26'); m = t('hitze_m26'); }
+    else { st = 'ok'; txt = t('hitze_pill_ok'); m = t('hitze_m_ok'); }
     var items = [m];
-    if (t > 26) items.push('Schon über 26 °C kann eine Gesundheitsgefährdung bestehen, etwa bei schwerer Arbeit, Schutzkleidung oder für Schwangere und gesundheitlich vorbelastete Personen. Das gehört in die Gefährdungsbeurteilung.');
+    if (T0 > 26) items.push(t('hitze_health'));
     if (ok(rh) && rh > 0 && rh <= 100) {
-      if (t >= 27 && rh >= 40) {
-        var T = t * 9 / 5 + 32, R = rh;
+      if (T0 >= 27 && rh >= 40) {
+        var T = T0 * 9 / 5 + 32, R = rh;
         var HI = -42.379 + 2.04901523 * T + 10.14333127 * R - 0.22475541 * T * R - 0.00683783 * T * T - 0.05481717 * R * R + 0.00122874 * T * T * R + 0.00085282 * T * R * R - 0.00000199 * T * T * R * R;
-        items.push('Hitzeindex (gefühlte Temperatur im Schatten) bei ' + f(rh, 0) + ' % Luftfeuchte: <b>' + f((HI - 32) * 5 / 9, 1) + ' °C</b>. Der Wert dient nur der Orientierung.');
-      } else items.push('Der Hitzeindex wird erst ab 27 °C und 40 % Luftfeuchte berechnet.');
+        items.push(t('hitze_hi', { rh: f(rh, 0), hi: f((HI - 32) * 5 / 9, 1) }));
+      } else items.push(t('hitze_hi_na'));
     }
-    items.push('Die Stufen gelten für Arbeitsräume, wenn die Außenlufttemperatur über 26 °C liegt. Für Hitzearbeitsplätze gelten eigene Regeln.');
-    out('hitze', f(t, 1) + ' °C', 'Lufttemperatur im Arbeitsraum', st, txt, items);
+    items.push(t('hitze_note'));
+    out('hitze', f(T0, 1) + ' °C', t('hitze_label'), st, txt, items);
   };
 
   /* 10. Taupunkt und Schimmelrisiko */
-  function tauT(t, rh, ziel) { var a = 17.62, b = 243.12, g = Math.log(rh / ziel) + a * t / (b + t); return b * g / (a - g); }
-  function es(t) { return 6.112 * Math.exp(17.62 * t / (243.12 + t)); }
+  function tauT(tt, rh, ziel) { var a = 17.62, b = 243.12, g = Math.log(rh / ziel) + a * tt / (b + tt); return b * g / (a - g); }
+  function es(tt) { return 6.112 * Math.exp(17.62 * tt / (243.12 + tt)); }
   C.tau = function () {
-    var t = num('tau-t'), rh = num('tau-rh'), ts = num('tau-ts');
-    if (!ok(t) || !ok(rh) || rh <= 0 || rh > 100) return leer('tau');
-    var td = tauT(t, rh, 100), t80 = tauT(t, rh, 80), st = 'info', txt = 'Taupunkt', items = [
-      'Kritische Oberflächentemperatur für Schimmel (80 % Feuchte an der Oberfläche): <b>' + f(t80, 1) + ' °C</b>',
-      'Wasserdampfdruck der Raumluft: ' + f(es(t) * rh / 100, 1) + ' hPa'];
+    var T0 = num('tau-t'), rh = num('tau-rh'), ts = num('tau-ts');
+    if (!ok(T0) || !ok(rh) || rh <= 0 || rh > 100) return leer('tau');
+    var td = tauT(T0, rh, 100), t80 = tauT(T0, rh, 80), st = 'info', txt = t('tau_pill'),
+      items = [t('tau_i1', { t: f(t80, 1) }), t('tau_i2', { e: f(es(T0) * rh / 100, 1) })];
     if (ok(ts)) {
-      var rhs = Math.min(100, es(t) * rh / es(ts));
-      if (ts <= td) { st = 'bad'; txt = 'Tauwasser'; items.push('Die Oberfläche ist mit ' + f(ts, 1) + ' °C kälter als der Taupunkt. <b>Es fällt Tauwasser aus.</b>'); }
-      else if (ts <= t80) { st = 'warn'; txt = 'Schimmelrisiko'; items.push('An der Oberfläche herrschen rund ' + f(rhs, 0) + ' % Feuchte. Hält das über mehrere Tage an, <b>kann Schimmel wachsen</b>.'); }
-      else { st = 'ok'; txt = 'Unkritisch'; items.push('An der Oberfläche herrschen rund ' + f(rhs, 0) + ' % Feuchte. Das liegt unter der kritischen Marke von 80 %.'); }
-    } else items.push('Tragen Sie eine gemessene Oberflächentemperatur ein, z. B. in einer Raumecke, um das Schimmelrisiko einzuordnen.');
-    items.push('Berechnung mit der Magnus-Formel. Sie ersetzt keine bauphysikalische Untersuchung.');
-    out('tau', f(td, 1) + ' °C', 'Taupunkttemperatur', st, txt, items);
+      var rhs = Math.min(100, es(T0) * rh / es(ts));
+      if (ts <= td) { st = 'bad'; txt = t('tau_pill_bad'); items.push(t('tau_bad', { ts: f(ts, 1) })); }
+      else if (ts <= t80) { st = 'warn'; txt = t('tau_pill_warn'); items.push(t('tau_warn', { rh: f(rhs, 0) })); }
+      else { st = 'ok'; txt = t('tau_pill_ok'); items.push(t('tau_okmsg', { rh: f(rhs, 0) })); }
+    } else items.push(t('tau_hint'));
+    items.push(t('tau_note'));
+    out('tau', f(td, 1) + ' °C', t('tau_label'), st, txt, items);
   };
 
   /* 11. ADR 1000-Punkte-Regel */
@@ -252,46 +232,37 @@
     var k0 = chk('adr-k0'), a = num('adr-k1'), b = num('adr-k1s'), c = num('adr-k2'), d = num('adr-k3'), e = num('adr-k4');
     a = ok(a) ? a : 0; b = ok(b) ? b : 0; c = ok(c) ? c : 0; d = ok(d) ? d : 0; e = ok(e) ? e : 0;
     if (!k0 && a + b + c + d + e <= 0) return leer('adr');
-    var p = a * 50 + b * 20 + c * 3 + d * 1, st, txt, items = [
-      'Kategorie 1: ' + f(a, 1) + ' × 50 = ' + f(a * 50, 0) + (b ? ' und ' + f(b, 1) + ' × 20 = ' + f(b * 20, 0) : ''),
-      'Kategorie 2: ' + f(c, 1) + ' × 3 = ' + f(c * 3, 0),
-      'Kategorie 3: ' + f(d, 1) + ' × 1 = ' + f(d, 0),
-      'Kategorie 4: unbegrenzt, zählt nicht mit'];
-    if (k0) { st = 'bad'; txt = 'Freistellung nicht möglich'; items.unshift('Güter der <b>Beförderungskategorie 0</b> dürfen nicht nach 1.1.3.6 ADR freigestellt befördert werden.'); }
-    else if (p > 1000) { st = 'bad'; txt = 'Über 1000 Punkte'; items.unshift('Die Freistellung nach 1.1.3.6 ADR greift nicht. Es gelten die vollen Vorschriften, z. B. ADR-Schulungsbescheinigung, orangefarbene Tafeln und Ausrüstung.'); }
-    else { st = 'ok'; txt = 'Bis 1000 Punkte'; items.unshift('Die Freistellung nach 1.1.3.6 ADR ist möglich. Es bleiben Pflichten, z. B. Beförderungspapier, 2-kg-Feuerlöscher, Unterweisung nach Kapitel 1.3, zugelassene Verpackung, Kennzeichnung und Ladungssicherung.'); }
-    items.push('Menge je nach Gut: Liter bei Flüssigkeiten, kg Nettomasse bei festen Stoffen und verflüssigten Gasen, kg Bruttomasse bei Gegenständen, Liter Fassungsraum bei verdichteten Gasen.');
-    out('adr', f(p, 0) + ' Punkte', 'Summe nach 1.1.3.6.4 ADR', st, txt, items);
+    var p = a * 50 + b * 20 + c * 3 + d * 1, st, txt, items = [t('adr_k', { k: 1, a: f(a, 1), fak: 50, x: f(a * 50, 0) })];
+    if (b) items.push(t('adr_k', { k: 1, a: f(b, 1), fak: 20, x: f(b * 20, 0) }));
+    items.push(t('adr_k', { k: 2, a: f(c, 1), fak: 3, x: f(c * 3, 0) }), t('adr_k', { k: 3, a: f(d, 1), fak: 1, x: f(d, 0) }), t('adr_k4'));
+    if (k0) { st = 'bad'; txt = t('adr_pill_no'); items.unshift(t('adr_m0')); }
+    else if (p > 1000) { st = 'bad'; txt = t('adr_pill_over'); items.unshift(t('adr_m_over')); }
+    else { st = 'ok'; txt = t('adr_pill_ok'); items.unshift(t('adr_m_ok')); }
+    items.push(t('adr_units'));
+    out('adr', f(p, 0), t('adr_label'), st, txt, items);
   };
 
   /* 12. Zurrmittel (Niederzurren) */
   C.zurr = function () {
     var m = num('zurr-m'), mu = num('zurr-mu'), al = num('zurr-al'), stf = num('zurr-stf'), form = chk('zurr-form');
     if (!ok(m) || m <= 0 || !ok(al) || !ok(stf) || stf <= 0) return leer('zurr');
-    if (al < 30 || al > 90) return leer('zurr', 'Der Zurrwinkel muss zwischen 30° und 90° liegen. Unter 30° ist Niederzurren kaum noch wirksam.');
+    if (al < 30 || al > 90) return leer('zurr', t('zurr_err'));
     var g = 9.81, nenner = 2 * mu * Math.sin(al * Math.PI / 180) * stf * 10;
     var nv = Math.max(0, (0.8 - mu) * m * g * 1.25 / nenner), ns = Math.max(0, (0.5 - mu) * m * g * 1.1 / nenner);
     var roh = form ? ns : Math.max(nv, ns), n = Math.max(2, Math.ceil(roh - 1e-9));
-    var items = [
-      'Nach vorn (0,8 g, Sicherheitsfaktor 1,25): rechnerisch ' + f(nv, 2) + (form ? ', durch Formschluss abgedeckt' : ''),
-      'Zur Seite und nach hinten (0,5 g, Sicherheitsfaktor 1,1): rechnerisch ' + f(ns, 2),
-      'Für eine freistehende Ladung sind mindestens 2 Zurrmittel anzusetzen.',
-      'Vorspannkraft S<sub>TF</sub> ' + f(stf, 0) + ' daN je Zurrmittel, Zurrwinkel ' + f(al, 0) + '°, Gleitreibbeiwert μ = ' + f(mu, 2),
-      'Berechnet wird nur das Rutschen. Kippgefährdete Ladung, Direktzurren und die Festigkeit der Zurrpunkte sind gesondert zu prüfen.'];
-    if (roh > 8) items.push('Bei so vielen Zurrmitteln sind rutschhemmende Matten oder Formschluss meist die bessere Lösung.');
-    out('zurr', n + ' Zurrmittel', 'Mindestanzahl beim Niederzurren', n > 8 ? 'warn' : 'info', 'DIN EN 12195-1', items);
+    var items = [t(form ? 'zurr_i1f' : 'zurr_i1', { v: f(nv, 2) }), t('zurr_i2', { v: f(ns, 2) }), t('zurr_i3'),
+      t('zurr_i4', { stf: f(stf, 0), al: f(al, 0), mu: f(mu, 2) }), t('zurr_i5')];
+    if (roh > 8) items.push(t('zurr_i6'));
+    out('zurr', String(n), t('zurr_label'), n > 8 ? 'warn' : 'info', t('zurr_pill'), items);
   };
 
   /* 13. Schreibtischhöhe */
   C.tisch = function () {
     var h = num('tisch-h');
-    if (!ok(h) || h < 120 || h > 220) return leer('tisch', 'Bitte eine Körpergröße zwischen 120 und 220 cm eingeben.');
+    if (!ok(h) || h < 120 || h > 220) return leer('tisch', t('tisch_err'));
     var sitz = h * 0.26, ts = h * 0.42, st = h * 0.63;
-    out('tisch', f(ts - 2, 0) + ' bis ' + f(ts + 2, 0) + ' cm', 'Empfohlene Tischhöhe im Sitzen', 'info', 'Orientierungswert', [
-      'Sitzhöhe: etwa <b>' + f(sitz - 2, 0) + ' bis ' + f(sitz + 2, 0) + ' cm</b>. Die Füße stehen flach, Ober- und Unterschenkel bilden rund 90°.',
-      'Tischhöhe im Stehen: etwa <b>' + f(st - 3, 0) + ' bis ' + f(st + 3, 0) + ' cm</b>',
-      'Die Unterarme liegen locker auf, Ober- und Unterarm bilden einen Winkel von 90° oder etwas mehr.',
-      'Die Werte sind Faustformeln. Körperproportionen und Schuhe verändern das Ergebnis, bitte am Arbeitsplatz fein einstellen.']);
+    out('tisch', t('tisch_big', { a: f(ts - 2, 0), b: f(ts + 2, 0) }), t('tisch_label'), 'info', t('tisch_pill'), [
+      t('tisch_i1', { a: f(sitz - 2, 0), b: f(sitz + 2, 0) }), t('tisch_i2', { a: f(st - 3, 0), b: f(st + 3, 0) }), t('tisch_i3'), t('tisch_i4')]);
   };
 
   /* Bedienung: Rechner auswählen und anzeigen */
@@ -328,5 +299,4 @@
   chips.forEach(function (c) { c.addEventListener('click', function () { filter(c.dataset.kat); }); });
   var km = /[?&]kat=(\d)/.exec(location.search);
   if (km && chips[+km[1]]) filter(chips[+km[1]].dataset.kat);
-
 })();
