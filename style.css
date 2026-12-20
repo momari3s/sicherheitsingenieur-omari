@@ -199,15 +199,14 @@
   .faq-item p{margin:0 0 18px;color:var(--muted)}
   .note{margin-top:20px;font-size:.88rem;color:var(--muted)}
   /* Datenschutz-Hinweis */
-  .pn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;width:min(960px,calc(100% - 24px));background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -20px rgba(13,27,46,.45);padding:22px 56px 22px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+  .pn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;width:min(960px,calc(100% - 24px));background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -20px rgba(13,27,46,.45);padding:22px 56px 22px 22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
   .pn[hidden]{display:none}
-  .pn-icon{font-size:1.6rem}
   .pn-text b{color:var(--ink)}
   .pn-text p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
   .pn-actions{display:flex;gap:10px}
   .pn-more{border:1.5px solid var(--line);color:var(--ink)}
   .pn-close{position:absolute;top:12px;right:14px;border:0;background:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink-2)}
-  @media(max-width:760px){.pn{grid-template-columns:1fr;padding-right:22px}.pn-icon{display:none}.pn-actions{flex-wrap:wrap}}
+  @media(max-width:760px){.pn{grid-template-columns:1fr;padding-right:22px}.pn-actions{flex-wrap:wrap}}
 /* Schulungsseite */
 .badges{display:flex;gap:6px;flex-wrap:wrap}
 .badge.ziel{background:#eef2ff;color:#3730a3}
